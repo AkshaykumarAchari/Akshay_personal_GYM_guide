@@ -1,0 +1,3078 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0A0A0E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AK Fit 92" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230A0A0E'/%3E%3Ccircle cx='256' cy='256' r='180' fill='none' stroke='%23D2F855' stroke-width='28'/%3E%3Ctext x='256' y='295' text-anchor='middle' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-size='148' font-weight='900'%3E92%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230A0A0E'/%3E%3Ccircle cx='256' cy='256' r='180' fill='none' stroke='%23D2F855' stroke-width='28'/%3E%3Ctext x='256' y='295' text-anchor='middle' fill='%23FFFFFF' font-family='system-ui,sans-serif' font-size='148' font-weight='900'%3E92%3C/text%3E%3C/svg%3E" />
+  <link id="pwa-manifest-link" rel="manifest" href="" />
+  <title>AK Fit — Project 92 | iOS 18 Bento Pro</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Plus Jakarta Sans fallback for non-Apple devices -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =====================================================================
+       iOS 18 DUAL THEME DESIGN TOKENS (Obsidian iOS Pro + iOS Daylight)
+       ===================================================================== */
+    :root {
+      --font-ios: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", system-ui, sans-serif;
+      --lime: #D2F855;
+      --blue: #5B73F8;
+      --lavender: #C792FF;
+      --coral: #FF6B4A;
+      --emerald: #34D399;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    html[data-theme="dark"] {
+      --bg-outer: #050507;
+      --bg-canvas: #0A0A0E;
+      --bg-card: #16161B;
+      --bg-card-2: #1E1E25;
+      --bg-hero: #16161B;
+      --text-hero: #FFFFFF;
+      --text-primary: #F8FAFC;
+      --text-secondary: #94A3B8;
+      --text-muted: #64748B;
+      --border-hairline: rgba(255, 255, 255, 0.08);
+      --glass-nav: rgba(22, 22, 27, 0.84);
+      --pill-bg: #22222A;
+      --shadow-card: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+      --aura-bg: radial-gradient(circle at 80% 0%, rgba(91, 115, 248, 0.14), transparent 55%),
+                 radial-gradient(circle at 15% 10%, rgba(210, 248, 85, 0.07), transparent 45%);
+    }
+
+    html[data-theme="light"] {
+      --bg-outer: #E8ECF4;
+      --bg-canvas: #F4F6FB;
+      --bg-card: #FFFFFF;
+      --bg-card-2: #F1F5F9;
+      --bg-hero: #111216;
+      --text-hero: #FFFFFF;
+      --text-primary: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #94A3B8;
+      --border-hairline: rgba(15, 23, 42, 0.07);
+      --glass-nav: rgba(255, 255, 255, 0.86);
+      --pill-bg: #E2E8F0;
+      --shadow-card: 0 8px 28px -6px rgba(15, 23, 42, 0.07), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+      --aura-bg: radial-gradient(circle at 15% 0%, rgba(199, 146, 255, 0.22), transparent 48%),
+                 radial-gradient(circle at 85% 5%, rgba(255, 168, 130, 0.18), transparent 45%);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100dvh;
+    }
+
+    body {
+      font-family: var(--font-ios);
+      background-color: var(--bg-canvas);
+      background-image: var(--aura-bg);
+      background-repeat: no-repeat;
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      overscroll-behavior-y: auto;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, a, label {
+      touch-action: manipulation;
+    }
+
+    /* Prevent iOS Safari auto-zoom on form inputs */
+    @media (max-width: 640px) {
+      input[type="text"], input[type="number"], select {
+        font-size: 16px !important;
+      }
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x pan-y;
+    }
+
+    body {
+      font-family: var(--font-ios);
+      background-color: var(--bg-canvas);
+      background-image: var(--aura-bg);
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      color: var(--text-primary);
+      margin: 0;
+      padding: 0;
+      overscroll-behavior-y: none;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    button, a, label {
+      touch-action: manipulation;
+    }
+
+    /* Prevent iOS Safari auto-zoom on form inputs */
+    @media (max-width: 640px) {
+      input[type="text"], input[type="number"], select {
+        font-size: 16px !important;
+      }
+    }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Core Offline Utility Fallbacks (in case Tailwind CDN is unreachable offline) */
+    .hidden { display: none; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .items-center { align-items: center; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .w-full { width: 100%; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .inset-0 { inset: 0; }
+    .overflow-hidden { overflow: hidden; }
+    .rounded-full { border-radius: 9999px; }
+    .rounded-2xl { border-radius: 1rem; }
+    .text-center { text-align: center; }
+    .cursor-pointer { cursor: pointer; }
+
+    /* =====================================================================
+       NATIVE SINGLE-SCROLL FLUID MOBILE-FIRST SHELL (iOS & ANDROID)
+       ===================================================================== */
+    #app-outer {
+      min-height: 100dvh;
+      width: 100%;
+    }
+
+    #app-shell {
+      width: 100%;
+      min-height: 100dvh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow-x: clip;
+    }
+
+    /* Bento Card Base */
+    .bento {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      contain: layout style paint;
+      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.25s ease;
+    }
+    .bento-sub {
+      background-color: var(--bg-card-2);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+    }
+    .bento-hero {
+      background-color: var(--bg-hero);
+      color: var(--text-hero);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 26px;
+      box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.45);
+      contain: layout style paint;
+    }
+
+    /* Lightweight GPU-Composited Glass Bars */
+    .glass-bar {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transform: translateZ(0);
+    }
+
+    /* =====================================================================
+       LIVE INTERACTIVE DYNAMIC ISLAND
+       ===================================================================== */
+    #dynamic-island {
+      background: #000000;
+      color: #FFFFFF;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+      transition: border-color 0.25s ease, transform 0.2s ease;
+    }
+
+    /* Bento Card Base */
+    .bento {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-hairline);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.18s ease, border-color 0.2s ease, background-color 0.25s ease;
+    }
+    .bento-sub {
+      background-color: var(--bg-card-2);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+    }
+    .bento-hero {
+      background-color: var(--bg-hero);
+      color: var(--text-hero);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 26px;
+      box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.45);
+    }
+
+    /* =====================================================================
+       3-SECOND AUTO-LOOPING REAL-GYM MOTION ANIMATION (GPU-ONLY)
+       ===================================================================== */
+    @keyframes gymPeakFade {
+      0%, 35% { opacity: 0; transform: scale(1.0); }
+      50%, 85% { opacity: 1; transform: scale(1.045); }
+      100% { opacity: 0; transform: scale(1.0); }
+    }
+    @keyframes gymScrubBar {
+      0% { transform: scaleX(0); }
+      100% { transform: scaleX(1); }
+    }
+    .loop-peak {
+      animation: gymPeakFade 3s infinite ease-in-out;
+      will-change: opacity, transform;
+    }
+    .loop-scrub {
+      transform-origin: left center;
+      animation: gymScrubBar 3s infinite linear;
+      will-change: transform;
+    }
+    .loop-paused .loop-peak,
+    .loop-paused .loop-scrub {
+      animation-play-state: paused !important;
+    }
+    #dynamic-island.idle {
+      padding: 6px 14px;
+      min-width: 170px;
+    }
+    #dynamic-island.active-timer {
+      padding: 7px 14px;
+      min-width: 260px;
+      border-color: rgba(210, 248, 85, 0.35);
+    }
+
+    /* =====================================================================
+       NATIVE iOS GREEN TOGGLE SWITCH
+       ===================================================================== */
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 28px;
+      flex-shrink: 0;
+    }
+    .ios-switch input { opacity: 0; width: 0; height: 0; }
+    .ios-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: rgba(148, 163, 184, 0.35);
+      transition: 0.25s;
+      border-radius: 999px;
+    }
+    .ios-slider:before {
+      position: absolute;
+      content: "";
+      height: 22px;
+      width: 22px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #FFFFFF;
+      transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 50%;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+    }
+    .ios-switch input:checked + .ios-slider { background-color: #34C759; }
+    .ios-switch input:checked + .ios-slider:before { transform: translateX(20px); }
+
+    /* =====================================================================
+       3-SECOND AUTO-LOOPING REAL-GYM MOTION ANIMATION
+       ===================================================================== */
+    @keyframes gymPeakFade {
+      0%, 35% { opacity: 0; transform: scale(1.0); }
+      50%, 85% { opacity: 1; transform: scale(1.045); }
+      100% { opacity: 0; transform: scale(1.0); }
+    }
+    @keyframes gymScrubBar {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    .loop-peak { animation: gymPeakFade 3s infinite ease-in-out; }
+    .loop-scrub { animation: gymScrubBar 3s infinite linear; }
+
+    /* Breathing Aura Pulse */
+    @keyframes breatheAura {
+      0%, 100% { transform: scale(0.96); opacity: 0.55; }
+      50% { transform: scale(1.06); opacity: 1; }
+    }
+    .aura-pulse { animation: breatheAura 6s infinite ease-in-out; }
+
+    /* Tab Panes */
+    .tab-pane { display: none; animation: fadeUp 0.22s ease-out; }
+    .tab-pane.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bottom Sheet Modal */
+    .ios-sheet-backdrop {
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-14 left-1/2 -translate-x-1/2 z-[150] flex flex-col gap-2 w-[90%] max-w-sm pointer-events-none"></div>
+
+  <div id="app-outer">
+    <div id="app-shell">
+
+      <!-- ==================== STICKY TOP BAR + DYNAMIC ISLAND ==================== -->
+      <header class="sticky top-0 z-40 glass-bar border-b" style="background: var(--glass-nav); border-color: var(--border-hairline); padding-top: env(safe-area-inset-top, 0px);">
+        <div class="w-full max-w-5xl mx-auto px-3.5 sm:px-5 pt-2.5 pb-2.5">
+          <!-- Live Interactive Dynamic Island -->
+          <div class="flex justify-center mb-2.5">
+            <div id="dynamic-island" class="idle flex items-center justify-between gap-2.5 cursor-pointer select-none" onclick="handleIslandClick()">
+              <div class="flex items-center gap-2 min-w-0">
+                <!-- Mini Progress Ring (visible when timer active) -->
+                <svg id="island-ring-wrap" class="hidden w-5 h-5 -rotate-90 shrink-0" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9" stroke="rgba(255,255,255,0.2)" stroke-width="2.5" fill="none"></circle>
+                  <circle id="island-ring-arc" cx="12" cy="12" r="9" stroke="#D2F855" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-dasharray="56.5" stroke-dashoffset="0"></circle>
+                </svg>
+                <span id="island-dot" class="w-2 h-2 rounded-full bg-[#D2F855] shrink-0"></span>
+                <span id="island-label" class="text-[11px] font-bold tracking-tight truncate">AK Fit • Online</span>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span id="island-time" class="hidden text-xs font-extrabold tabular-nums text-[#D2F855]">01:30</span>
+                <button id="island-toggle-btn" onclick="event.stopPropagation(); toggleActiveTimerFromIsland()"
+                  class="hidden w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center text-[10px]">⏸</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Header Row: Greeting + Theme Switch + Settings -->
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-full bg-gradient-to-br from-[#5B73F8] to-[#C792FF] flex items-center justify-center text-white font-extrabold text-xs shadow-md shrink-0">
+                AK
+              </div>
+              <div class="min-w-0">
+                <p id="header-greeting" class="text-[11px] font-medium truncate" style="color: var(--text-secondary);">Good morning</p>
+                <h1 class="text-sm font-extrabold tracking-tight truncate">Akshay • 101 → 92 kg</h1>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <!-- BP Clearance Pill -->
+              <button onclick="switchTab('stats'); scrollToEl('bp-section')" id="header-bp-pill"
+                class="px-2.5 py-1.5 rounded-full text-[10px] font-extrabold border transition active:scale-95 whitespace-nowrap">
+                BP Pending
+              </button>
+              <!-- Theme Switch (Sun / Moon) -->
+              <button onclick="toggleTheme()" aria-label="Toggle Theme"
+                class="w-9 h-9 rounded-full flex items-center justify-center border transition active:scale-95"
+                style="background: var(--bg-card-2); border-color: var(--border-hairline);">
+                <i id="theme-icon" data-lucide="sun" class="w-4 h-4 text-[#D2F855]"></i>
+              </button>
+              <!-- Settings Sheet Button -->
+              <button onclick="openSettingsSheet()" aria-label="Settings"
+                class="w-9 h-9 rounded-full flex items-center justify-center border transition active:scale-95"
+                style="background: var(--bg-card-2); border-color: var(--border-hairline);">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- ==================== MAIN CONTENT AREA (NATIVE PAGE SCROLL) ==================== -->
+      <main id="app-scroll" class="flex-1 w-full max-w-5xl mx-auto px-3.5 sm:px-5 pt-3.5 pb-28">
+
+        <!-- =============================================================== -->
+        <!-- TAB 1: HOME (iOS 18 BENTO DASHBOARD)                            -->
+        <!-- =============================================================== -->
+        <section id="tab-home" class="tab-pane active space-y-3.5">
+
+          <!-- Symmetrical 7-Column Weekday Capsule Strip -->
+          <div id="home-weekday-strip" class="grid grid-cols-7 gap-1.5 py-0.5"></div>
+
+          <!-- Responsive Bento Grid (1 col on phones, 2 col on tablets, 3 col on desktops) -->
+          <div id="home-bento-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+
+            <!-- 1. FEATURED JET-BLACK HERO PROGRESS RING + DAILY SCORE BENTO -->
+            <div class="bento-hero p-4 sm:p-5 relative overflow-hidden md:col-span-2 lg:col-span-1">
+              <div class="flex items-center justify-between gap-3">
+                <!-- Thick Acid Lime Donut Ring -->
+                <div class="relative w-20 h-20 sm:w-24 sm:h-24 shrink-0 flex items-center justify-center">
+                  <svg class="w-full h-full -rotate-90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" stroke="rgba(255,255,255,0.12)" stroke-width="11" fill="none"></circle>
+                    <circle id="hero-score-ring" cx="50" cy="50" r="40" stroke="#D2F855" stroke-width="11" fill="none"
+                      stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3" class="transition-all duration-700"></circle>
+                  </svg>
+                  <div class="absolute inset-0 flex flex-col items-center justify-center">
+                    <span id="hero-score-pct" class="text-lg sm:text-xl font-extrabold tabular-nums text-white">0%</span>
+                    <span class="text-[9px] font-bold uppercase tracking-wider text-slate-400">Daily</span>
+                  </div>
+                </div>
+
+                <!-- Right Metrics & Weight-Loss Pill Bar -->
+                <div class="flex-1 min-w-0 space-y-2.5">
+                  <div class="flex items-center justify-between gap-1.5">
+                    <span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#D2F855]/15 text-[#D2F855] truncate">V-Taper Recomp</span>
+                    <span id="hero-streak-badge" class="text-[11px] font-bold text-slate-300 tabular-nums whitespace-nowrap">🔥 0d streak</span>
+                  </div>
+
+                  <!-- Weight Stepper -->
+                  <div class="flex items-center justify-between bg-white/5 rounded-2xl px-2.5 py-2 border border-white/10">
+                    <button onclick="adjustWeight(-0.1)" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center font-extrabold text-base active:scale-95 shrink-0">−</button>
+                    <div class="text-center whitespace-nowrap px-1">
+                      <span id="hero-weight-val" class="text-xl sm:text-2xl font-extrabold tabular-nums">101.0</span>
+                      <span class="text-xs font-bold text-slate-400"> kg</span>
+                    </div>
+                    <button onclick="adjustWeight(0.1)" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center font-extrabold text-base active:scale-95 shrink-0">+</button>
+                  </div>
+
+                  <!-- Glowing Weight-Loss Plan Pill Bar -->
+                  <div>
+                    <div class="flex justify-between text-[10px] font-bold text-slate-400 mb-1 tabular-nums">
+                      <span>101 kg</span>
+                      <span id="hero-wl-pct" class="text-[#D2F855]">0% to 92 kg</span>
+                      <span>92 kg</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-white/10 rounded-full overflow-hidden">
+                      <div id="hero-wl-bar" class="h-full bg-[#D2F855] rounded-full shadow-[0_0_12px_#D2F855] transition-all duration-500" style="width: 4%;"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2. PHYSICAL ACTIVITY TRIPLE GLOWING SPARKLINE BENTO CARD -->
+            <div class="bento p-4 space-y-3 h-full">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 class="text-sm font-extrabold tracking-tight">Physical Activity</h2>
+                  <p class="text-[11px]" style="color: var(--text-secondary);">Tap a metric to quick-log</p>
+                </div>
+                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full" style="background: var(--bg-card-2); color: var(--text-secondary);">Today</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 sm:gap-2.5">
+                <!-- Sparkline 1: Steps (Acid Lime) -->
+                <div onclick="openStepLogSheet()" class="bento-sub p-2 sm:p-2.5 cursor-pointer hover:border-[#D2F855]/60 transition active:scale-[0.98]">
+                  <div class="relative h-14 w-full">
+                    <svg viewBox="0 0 100 50" class="w-full h-full overflow-visible">
+                      <defs>
+                        <linearGradient id="gLime" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#D2F855" stop-opacity="0.35"/>
+                          <stop offset="100%" stop-color="#D2F855" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0,42 C18,38 28,28 42,30 C56,32 62,10 74,14 C86,18 92,24 100,20 L100,50 L0,50 Z" fill="url(#gLime)"/>
+                      <path d="M0,42 C18,38 28,28 42,30 C56,32 62,10 74,14 C86,18 92,24 100,20" fill="none" stroke="#D2F855" stroke-width="2.2" stroke-linecap="round"/>
+                      <line x1="70" y1="14" x2="70" y2="50" stroke="#D2F855" stroke-dasharray="2,3" stroke-width="1.2" opacity="0.7"/>
+                      <circle cx="70" cy="14" r="3.5" fill="#D2F855"/>
+                    </svg>
+                    <span id="spark-steps-badge" class="absolute -top-1 right-0 bg-[#D2F855] text-black text-[9px] font-extrabold px-1.5 py-0.5 rounded-full tabular-nums">6,200</span>
+                  </div>
+                  <p class="text-[10px] font-semibold mt-1" style="color: var(--text-secondary);">Steps</p>
+                  <p id="spark-steps-val" class="text-sm sm:text-base font-extrabold tabular-nums leading-tight truncate">6,200</p>
+                  <p class="text-[9px] tabular-nums" style="color: var(--text-muted);">Goal 8,000</p>
+                </div>
+
+                <!-- Sparkline 2: Protein & Kcal (Dual Lavender & Coral) -->
+                <div onclick="switchTab('diet')" class="bento-sub p-2 sm:p-2.5 cursor-pointer hover:border-[#C792FF]/60 transition active:scale-[0.98]">
+                  <div class="relative h-14 w-full">
+                    <svg viewBox="0 0 100 50" class="w-full h-full overflow-visible">
+                      <path d="M0,38 C20,30 35,36 52,18 C68,6 82,24 100,16" fill="none" stroke="#C792FF" stroke-width="2.2" stroke-linecap="round"/>
+                      <path d="M0,44 C22,40 40,22 60,28 C78,34 88,18 100,22" fill="none" stroke="#FF6B4A" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+                      <line x1="56" y1="15" x2="56" y2="50" stroke="#C792FF" stroke-dasharray="2,3" stroke-width="1.2" opacity="0.7"/>
+                      <circle cx="56" cy="15" r="3.5" fill="#C792FF"/>
+                    </svg>
+                    <span id="spark-pro-badge" class="absolute -top-1 right-0 bg-[#C792FF] text-black text-[9px] font-extrabold px-1.5 py-0.5 rounded-full tabular-nums">0g</span>
+                  </div>
+                  <p class="text-[10px] font-semibold mt-1" style="color: var(--text-secondary);">Protein</p>
+                  <p id="spark-pro-val" class="text-sm sm:text-base font-extrabold tabular-nums leading-tight truncate">0 g</p>
+                  <p class="text-[9px] tabular-nums" style="color: var(--text-muted);">Goal 125g</p>
+                </div>
+
+                <!-- Sparkline 3: Shoulder Volume (Royal Blue) -->
+                <div onclick="switchTab('train')" class="bento-sub p-2 sm:p-2.5 cursor-pointer hover:border-[#5B73F8]/60 transition active:scale-[0.98]">
+                  <div class="relative h-14 w-full">
+                    <svg viewBox="0 0 100 50" class="w-full h-full overflow-visible">
+                      <defs>
+                        <linearGradient id="gBlue" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#5B73F8" stop-opacity="0.38"/>
+                          <stop offset="100%" stop-color="#5B73F8" stop-opacity="0"/>
+                        </linearGradient>
+                      </defs>
+                      <path d="M0,44 C24,42 38,30 58,24 C74,19 84,12 100,15 L100,50 L0,50 Z" fill="url(#gBlue)"/>
+                      <path d="M0,44 C24,42 38,30 58,24 C74,19 84,12 100,15" fill="none" stroke="#5B73F8" stroke-width="2.2" stroke-linecap="round"/>
+                      <line x1="84" y1="14" x2="84" y2="50" stroke="#5B73F8" stroke-dasharray="2,3" stroke-width="1.2" opacity="0.7"/>
+                      <circle cx="84" cy="14" r="3.5" fill="#5B73F8"/>
+                    </svg>
+                    <span id="spark-delt-badge" class="absolute -top-1 right-0 bg-[#5B73F8] text-white text-[9px] font-extrabold px-1.5 py-0.5 rounded-full tabular-nums">0/14</span>
+                  </div>
+                  <p class="text-[10px] font-semibold mt-1" style="color: var(--text-secondary);">Delts Vol</p>
+                  <p id="spark-delt-val" class="text-sm sm:text-base font-extrabold tabular-nums leading-tight truncate">0 sets</p>
+                  <p class="text-[9px] tabular-nums" style="color: var(--text-muted);">Goal 14/wk</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3. ELECTRIC-BLUE "YOUR ACTIVE DAYS" CALENDAR BENTO CARD -->
+            <div class="rounded-[26px] p-4 text-white shadow-lg h-full" style="background: linear-gradient(145deg, #5B73F8 0%, #465CE6 100%);">
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h2 class="text-sm font-extrabold tracking-tight">Your Active Days</h2>
+                  <p class="text-[11px] text-white/75">Tap any day to log gym attendance</p>
+                </div>
+                <span class="text-xs font-bold bg-black/20 px-3 py-1 rounded-full shrink-0">Dec 2026</span>
+              </div>
+              <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-white/70 mb-1.5">
+                <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
+              </div>
+              <div id="active-days-calendar" class="grid grid-cols-7 gap-1.5 text-center"></div>
+            </div>
+
+            <!-- 4. BROAD SHOULDER & V-TAPER SPOTLIGHT (LIVE 3s REAL-GYM LOOPS) -->
+            <div class="bento p-4 space-y-3 md:col-span-2">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#5B73F8]">Broad Shoulder Priority</span>
+                  <h2 class="text-sm font-extrabold">3s Real-Gym &amp; 3D Guides</h2>
+                </div>
+                <button onclick="switchTab('train')" class="text-xs font-bold text-[#5B73F8]">All 22 →</button>
+              </div>
+              <div id="home-spotlight-strip" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+            </div>
+
+            <!-- 5. DAILY DISCIPLINE QUICK-CHECKLIST BENTO -->
+            <div class="bento p-4 space-y-2.5 h-full">
+              <div class="flex items-center justify-between">
+                <h2 class="text-sm font-extrabold">Daily Transformation Checklist</h2>
+                <span id="home-checklist-pill" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#D2F855] text-black tabular-nums">0/7</span>
+              </div>
+              <div id="home-checklist-rows" class="space-y-1.5"></div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 2: TRAIN (7-DAY V-TAPER SPLIT + 3s REAL-GYM LIBRARY)        -->
+        <!-- =============================================================== -->
+        <section id="tab-train" class="tab-pane space-y-3.5">
+
+          <!-- Weekly Shoulder & V-Taper Volume Tracker Bento -->
+          <div class="bento p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D2F855]">Broad Shoulder Engine</span>
+                <h2 class="text-sm font-extrabold">Weekly V-Taper Volume</h2>
+              </div>
+              <!-- Weeks 1-2 Ramp-Up Switch -->
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-bold" style="color: var(--text-secondary);">Wks 1–2 (2 sets)</span>
+                <label class="ios-switch">
+                  <input type="checkbox" id="train-ramp-toggle" onchange="toggleRampMode(this.checked)" />
+                  <span class="ios-slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="bento-sub p-2">
+                <p class="text-[9px] font-bold uppercase" style="color: var(--text-secondary);">Side Delts</p>
+                <p id="vol-side" class="text-sm font-extrabold tabular-nums text-[#D2F855] mt-0.5">0/14</p>
+              </div>
+              <div class="bento-sub p-2">
+                <p class="text-[9px] font-bold uppercase" style="color: var(--text-secondary);">Rear Delts</p>
+                <p id="vol-rear" class="text-sm font-extrabold tabular-nums text-[#C792FF] mt-0.5">0/8</p>
+              </div>
+              <div class="bento-sub p-2">
+                <p class="text-[9px] font-bold uppercase" style="color: var(--text-secondary);">Lats</p>
+                <p id="vol-lats" class="text-sm font-extrabold tabular-nums text-[#5B73F8] mt-0.5">0/12</p>
+              </div>
+              <div class="bento-sub p-2">
+                <p class="text-[9px] font-bold uppercase" style="color: var(--text-secondary);">Up. Chest</p>
+                <p id="vol-chest" class="text-sm font-extrabold tabular-nums text-[#FF6B4A] mt-0.5">0/10</p>
+              </div>
+            </div>
+
+            <!-- BP Clearance Inline Bar -->
+            <div id="train-bp-bar" class="bento-sub p-3 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <p id="train-bp-title" class="text-xs font-extrabold">BP Medical Clearance</p>
+                <p class="text-[10px]" style="color: var(--text-secondary);">Exhale on effort • Stop 2 reps before failure</p>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" id="train-clearance-toggle" onchange="toggleMedicalClearance(this.checked)" />
+                <span class="ios-slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Day Pills + All 22 Library Filter -->
+          <div id="train-day-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+          <!-- Search Input (All 22 Library Mode) -->
+          <div id="train-search-wrap" class="hidden">
+            <input id="train-search-input" type="text" oninput="renderTrain()" placeholder="Search all 22 exercises (lateral raise, pulldown, plank)..."
+              class="w-full px-4 py-2.5 text-xs font-semibold rounded-2xl border focus:outline-none focus:border-[#5B73F8]"
+              style="background: var(--bg-card); border-color: var(--border-hairline); color: var(--text-primary);" />
+          </div>
+
+          <!-- Selected Day Header -->
+          <div class="flex items-center justify-between px-1">
+            <div>
+              <h3 id="train-day-title" class="text-sm font-extrabold">Monday — Upper Chest & Side Delts</h3>
+              <p id="train-day-focus" class="text-[11px]" style="color: var(--text-secondary);">Broad shoulder width & chest fullness</p>
+            </div>
+            <span id="train-day-pct" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-[#5B73F8]/15 text-[#5B73F8] tabular-nums">0%</span>
+          </div>
+
+          <!-- Exercise Cards Grid -->
+          <div id="train-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 3: DIET (₹70/DAY EGG-VEG INDIAN PLAN & GROCERY BENTO)       -->
+        <!-- =============================================================== -->
+        <section id="tab-diet" class="tab-pane space-y-3.5">
+
+          <!-- Live Macro Rings Bento -->
+          <div class="bento p-4 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#D2F855]">₹70/Day Egg-Vegetarian</span>
+                <h2 class="text-sm font-extrabold">Daily Indian Nutrition</h2>
+              </div>
+              <span id="diet-spend-pill" class="text-xs font-extrabold px-3 py-1 rounded-full bg-[#D2F855] text-black tabular-nums">₹0 / ~₹70</span>
+            </div>
+
+            <!-- 4 Mini Macro Rings -->
+            <div class="grid grid-cols-4 gap-2 text-center">
+              <div class="bento-sub p-2.5 flex flex-col items-center">
+                <div class="relative w-12 h-12 flex items-center justify-center">
+                  <svg class="w-full h-full -rotate-90" viewBox="0 0 44 44">
+                    <circle cx="22" cy="22" r="18" stroke="rgba(148,163,184,0.2)" stroke-width="4.5" fill="none"/>
+                    <circle id="ring-cal" cx="22" cy="22" r="18" stroke="#5B73F8" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1"/>
+                  </svg>
+                  <span id="val-cal-pct" class="absolute text-[10px] font-extrabold tabular-nums">0%</span>
+                </div>
+                <p class="text-[10px] font-bold mt-1">Kcal</p>
+                <p id="val-cal-num" class="text-[9px] tabular-nums" style="color: var(--text-secondary);">0/2310</p>
+              </div>
+
+              <div class="bento-sub p-2.5 flex flex-col items-center">
+                <div class="relative w-12 h-12 flex items-center justify-center">
+                  <svg class="w-full h-full -rotate-90" viewBox="0 0 44 44">
+                    <circle cx="22" cy="22" r="18" stroke="rgba(148,163,184,0.2)" stroke-width="4.5" fill="none"/>
+                    <circle id="ring-pro" cx="22" cy="22" r="18" stroke="#D2F855" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1"/>
+                  </svg>
+                  <span id="val-pro-pct" class="absolute text-[10px] font-extrabold tabular-nums">0%</span>
+                </div>
+                <p class="text-[10px] font-bold mt-1">Protein</p>
+                <p id="val-pro-num" class="text-[9px] tabular-nums" style="color: var(--text-secondary);">0/126g</p>
+              </div>
+
+              <div class="bento-sub p-2.5 flex flex-col items-center">
+                <div class="relative w-12 h-12 flex items-center justify-center">
+                  <svg class="w-full h-full -rotate-90" viewBox="0 0 44 44">
+                    <circle cx="22" cy="22" r="18" stroke="rgba(148,163,184,0.2)" stroke-width="4.5" fill="none"/>
+                    <circle id="ring-fat" cx="22" cy="22" r="18" stroke="#C792FF" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-dasharray="113.1" stroke-dashoffset="113.1"/>
+                  </svg>
+                  <span id="val-fat-pct" class="absolute text-[10px] font-extrabold tabular-nums">0%</span>
+                </div>
+                <p class="text-[10px] font-bold mt-1">Fats</p>
+                <p id="val-fat-num" class="text-[9px] tabular-nums" style="color: var(--text-secondary);">0/62g</p>
+              </div>
+
+              <div class="bento-sub p-2.5 flex flex-col items-center justify-center">
+                <i data-lucide="shield-check" class="w-5 h-5 text-[#34D399] mb-1"></i>
+                <p class="text-[10px] font-bold">Sodium</p>
+                <p class="text-[9px] font-extrabold text-[#34D399] mt-0.5">&lt;2,000mg</p>
+              </div>
+            </div>
+
+            <!-- 7-Day Rotation Pills -->
+            <div id="diet-day-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pt-1"></div>
+          </div>
+
+          <!-- 6-Meal + Oil Checklist Cards -->
+          <div id="diet-meals-list" class="space-y-2.5"></div>
+
+          <!-- Low-Sodium BP Guardrail Card -->
+          <div class="bento-sub p-3.5 flex items-start gap-2.5">
+            <i data-lucide="alert-circle" class="w-4 h-4 text-[#FF6B4A] shrink-0 mt-0.5"></i>
+            <p class="text-[11px] leading-relaxed" style="color: var(--text-secondary);">
+              <strong style="color: var(--text-primary);">BP & Bulk Cost Guardrail:</strong> Measure rice, dal, atta & soya <strong>raw/dry</strong>. Prices are bulk home-cooking estimates (Bengaluru retail may vary). Strictly avoid pickles, papad, chips & packaged instant foods.
+            </p>
+          </div>
+
+          <!-- Monthly ₹2,100 Grocery Planner -->
+          <div class="bento p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold">Monthly Grocery Planner</h3>
+                <p class="text-[11px]" style="color: var(--text-secondary);">Bulk estimate: ₹2,100 / month</p>
+              </div>
+              <span id="grocery-tally" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#5B73F8]/15 text-[#5B73F8] tabular-nums">₹0 / ₹2,100</span>
+            </div>
+            <div id="grocery-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 4: TIMERS (PRECISION CHRONOGRAPH DIAL + DYNAMIC ISLAND)     -->
+        <!-- =============================================================== -->
+        <section id="tab-timers" class="tab-pane space-y-3.5">
+
+          <!-- iOS Sliding Segmented Control: Rest | Plank | Cardio -->
+          <div class="p-1 rounded-2xl grid grid-cols-3 gap-1 border" style="background: var(--bg-card); border-color: var(--border-hairline);">
+            <button id="tseg-rest" onclick="setTimerMode('rest')" class="py-2 rounded-xl text-xs font-extrabold transition">Rest</button>
+            <button id="tseg-plank" onclick="setTimerMode('plank')" class="py-2 rounded-xl text-xs font-extrabold transition">Plank</button>
+            <button id="tseg-cardio" onclick="setTimerMode('cardio')" class="py-2 rounded-xl text-xs font-extrabold transition">Cardio</button>
+          </div>
+
+          <!-- PRECISION CHRONOGRAPH SVG DIAL BENTO -->
+          <div class="bento p-5 flex flex-col items-center text-center relative overflow-hidden">
+            <!-- Breathing Aura Ring -->
+            <div id="chrono-aura" class="hidden absolute w-64 h-64 rounded-full pointer-events-none aura-pulse"
+              style="background: radial-gradient(circle, rgba(210,248,85,0.16) 0%, transparent 70%);"></div>
+
+            <!-- BP Lock Banner (Plank only when not cleared) -->
+            <div id="plank-bp-gate" class="hidden w-full mb-3 p-3 rounded-2xl bg-[#FF6B4A]/15 border border-[#FF6B4A]/35 text-left">
+              <p class="text-xs font-extrabold text-[#FF6B4A]">⚠️ BP Safety Gate — Isometric Hold</p>
+              <p class="text-[11px] mt-0.5" style="color: var(--text-secondary);">Planks can temporarily elevate blood pressure. Confirm medical clearance in Settings/Stats to unlock, and keep holds 30–60s with continuous breathing.</p>
+            </div>
+
+            <!-- 60-Tick Precision Chronograph SVG -->
+            <div class="relative w-60 h-60 flex items-center justify-center my-1">
+              <svg id="chrono-svg" class="w-full h-full" viewBox="0 0 240 240">
+                <g id="chrono-ticks"></g>
+                <circle cx="120" cy="120" r="92" stroke="rgba(148,163,184,0.16)" stroke-width="10" fill="none"></circle>
+                <circle id="chrono-arc" cx="120" cy="120" r="92" stroke="#D2F855" stroke-width="10" fill="none"
+                  stroke-linecap="round" stroke-dasharray="578.05" stroke-dashoffset="0"
+                  transform="rotate(-90 120 120)" class="transition-all duration-150"></circle>
+                <circle id="chrono-dot" cx="120" cy="28" r="6" fill="#D2F855"></circle>
+              </svg>
+
+              <div class="absolute inset-0 flex flex-col items-center justify-center px-4">
+                <span id="chrono-mode-tag" class="text-[10px] font-extrabold uppercase tracking-widest text-[#D2F855]">REST COUNTDOWN</span>
+                <div id="chrono-readout" class="text-5xl font-extrabold tabular-nums tracking-tight mt-1">01:30</div>
+                <span id="chrono-breathe-cue" class="mt-2 px-3 py-1 rounded-full text-[10px] font-extrabold bg-white/10">INHALE 3s • EXHALE 3s</span>
+              </div>
+            </div>
+
+            <!-- MODE-SPECIFIC CONTROLS -->
+            <div id="controls-rest" class="w-full space-y-3 mt-3">
+              <div class="grid grid-cols-4 gap-2">
+                <button onclick="setRestPreset(45)" class="bento-sub py-2 text-xs font-extrabold hover:border-[#D2F855]">45s</button>
+                <button onclick="setRestPreset(60)" class="bento-sub py-2 text-xs font-extrabold hover:border-[#D2F855]">60s</button>
+                <button onclick="setRestPreset(90)" class="py-2 rounded-2xl text-xs font-extrabold bg-[#D2F855] text-black">90s</button>
+                <button onclick="setRestPreset(120)" class="bento-sub py-2 text-xs font-extrabold hover:border-[#D2F855]">120s</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button onclick="nudgeRest(-15)" class="bento-sub px-3.5 py-3 text-xs font-extrabold active:scale-95">−15s</button>
+                <button id="rest-main-btn" onclick="toggleRestTimer()" class="flex-1 py-3 rounded-2xl text-sm font-extrabold bg-[#D2F855] text-black active:scale-95 transition">Start Rest</button>
+                <button onclick="nudgeRest(15)" class="bento-sub px-3.5 py-3 text-xs font-extrabold active:scale-95">+15s</button>
+                <button onclick="resetRestTimer()" class="bento-sub px-3.5 py-3 text-xs font-extrabold active:scale-95">↺</button>
+              </div>
+            </div>
+
+            <div id="controls-plank" class="hidden w-full space-y-2.5 mt-3">
+              <div class="flex items-center justify-between text-xs px-1">
+                <span style="color: var(--text-secondary);">Personal Best</span>
+                <span id="plank-pb-pill" class="font-extrabold text-[#C792FF] tabular-nums">00:00.0</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button id="plank-main-btn" onclick="togglePlankTimer()" class="py-3 rounded-2xl text-xs font-extrabold bg-[#C792FF] text-black active:scale-95">Start</button>
+                <button onclick="savePlankSet()" class="py-3 rounded-2xl text-xs font-extrabold bg-[#34D399] text-black active:scale-95">Stop & Save</button>
+                <button onclick="resetPlankTimer()" class="bento-sub py-3 text-xs font-extrabold active:scale-95">Reset</button>
+              </div>
+            </div>
+
+            <div id="controls-cardio" class="hidden w-full space-y-2.5 mt-3">
+              <div class="flex items-center justify-between text-xs px-1">
+                <span id="cardio-active-label" class="font-extrabold text-[#5B73F8]">Flat Treadmill Walk</span>
+                <span id="cardio-est-meta" class="tabular-nums text-[11px]" style="color: var(--text-secondary);">0 kcal • 0 steps</span>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button id="cardio-main-btn" onclick="toggleCardioTimer()" class="py-3 rounded-2xl text-xs font-extrabold bg-[#5B73F8] text-white active:scale-95">Start</button>
+                <button onclick="saveCardioSession()" class="py-3 rounded-2xl text-xs font-extrabold bg-[#34D399] text-black active:scale-95">Save Log</button>
+                <button onclick="resetCardioTimer()" class="bento-sub py-3 text-xs font-extrabold active:scale-95">Reset</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="plank-history-card" class="hidden bento p-4 space-y-2">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider" style="color: var(--text-secondary);">Saved Plank Sets</h3>
+            <div id="plank-history-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+          </div>
+
+          <div id="cardio-extra-wrap" class="hidden space-y-3.5">
+            <div class="bento p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold">BP-Safe Cardio Modes</h3>
+                <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#34D399]/15 text-[#34D399]">RPE 12–13 Talk Test</span>
+              </div>
+              <div id="cardio-modes-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            </div>
+
+            <div class="bento p-4 space-y-2.5">
+              <h3 class="text-sm font-extrabold">16-Week Step & Cardio Progression</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs tabular-nums">
+                  <thead>
+                    <tr class="border-b" style="border-color: var(--border-hairline); color: var(--text-secondary);">
+                      <th class="py-2">Weeks</th><th class="py-2">Daily Steps</th><th class="py-2">Cardio</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y" style="border-color: var(--border-hairline);">
+                    <tr><td class="py-2 font-bold">Weeks 1–2</td><td>6,000</td><td>15–20 min</td></tr>
+                    <tr><td class="py-2 font-bold">Weeks 3–4</td><td>7,000</td><td>20–25 min</td></tr>
+                    <tr><td class="py-2 font-bold">Weeks 5–8</td><td>8,000</td><td>25–30 min</td></tr>
+                    <tr><td class="py-2 font-extrabold text-[#D2F855]">Weeks 9–16</td><td class="font-extrabold text-[#D2F855]">9,000–10,000</td><td class="font-extrabold text-[#D2F855]">30–40 min</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- =============================================================== -->
+        <!-- TAB 5: STATS (CAPSULE BAR CHART, ROADMAP, BP & PHOTO JOURNAL)   -->
+        <!-- =============================================================== -->
+        <section id="tab-stats" class="tab-pane space-y-3.5">
+
+          <!-- 1. APPLE-STYLE ROUNDED CAPSULE BAR CHART + MUSCLE BREAKDOWN -->
+          <div class="bento p-4 space-y-3.5">
+            <div class="flex items-center justify-between">
+              <div>
+                <p class="text-[11px] font-bold" style="color: var(--text-secondary);">Weekly Training Load</p>
+                <div class="flex items-baseline gap-1.5">
+                  <span id="capsule-total-sets" class="text-2xl font-extrabold tabular-nums">0</span>
+                  <span class="text-xs font-bold" style="color: var(--text-secondary);">sets logged</span>
+                </div>
+              </div>
+              <span id="capsule-tooltip" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-[#D2F855] text-black tabular-nums">Tap bar</span>
+            </div>
+
+            <div id="capsule-bar-chart" class="h-36 flex items-end justify-between gap-2 pt-4 pb-1 px-1"></div>
+
+            <div class="space-y-2 pt-2 border-t" style="border-color: var(--border-hairline);">
+              <p class="text-[10px] font-extrabold uppercase tracking-wider" style="color: var(--text-secondary);">V-Taper Muscle Breakdown</p>
+              <div class="flex items-center justify-between text-xs">
+                <span class="flex items-center gap-2 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-[#D2F855]"></span>Side Deltoids</span>
+                <span id="bk-side" class="font-extrabold tabular-nums text-[#D2F855]">32%</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="flex items-center gap-2 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-[#5B73F8]"></span>Lats (V-Taper)</span>
+                <span id="bk-lats" class="font-extrabold tabular-nums text-[#5B73F8]">28%</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="flex items-center gap-2 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-[#FF6B4A]"></span>Upper Chest</span>
+                <span id="bk-chest" class="font-extrabold tabular-nums text-[#FF6B4A]">22%</span>
+              </div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="flex items-center gap-2 font-bold"><span class="w-2.5 h-2.5 rounded-full bg-[#C792FF]"></span>Rear Delts</span>
+                <span id="bk-rear" class="font-extrabold tabular-nums text-[#C792FF]">18%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. UPGRADED SMOOTH INTERACTIVE 14-WEEK TRANSFORMATION ROADMAP (Weight / Waist / BP) -->
+          <div class="bento p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div>
+                <h3 class="text-sm font-extrabold">14-Week Roadmap</h3>
+                <p class="text-[10px]" style="color: var(--text-secondary);">Drag or hover across graph to inspect</p>
+              </div>
+              <div class="p-0.5 rounded-xl flex gap-0.5 border text-[10px] font-bold" style="background: var(--bg-card-2); border-color: var(--border-hairline);">
+                <button id="cseg-weight" onclick="setRoadmapChartMode('weight')" class="px-2.5 py-1.5 rounded-lg transition">Weight</button>
+                <button id="cseg-waist" onclick="setRoadmapChartMode('waist')" class="px-2.5 py-1.5 rounded-lg transition">Waist</button>
+                <button id="cseg-bp" onclick="setRoadmapChartMode('bp')" class="px-2.5 py-1.5 rounded-lg transition">BP</button>
+              </div>
+            </div>
+
+            <!-- Live Pinned Readout Bar (Never blocked by fingers on mobile) -->
+            <div id="roadmap-readout" class="bento-sub px-3 py-2 flex items-center justify-between gap-2 text-[11px] flex-wrap">
+              <div class="flex items-center gap-2 min-w-0">
+                <span id="rm-date" class="font-extrabold text-white bg-[#5B73F8] px-2 py-0.5 rounded-lg tabular-nums shrink-0">Dec 19</span>
+                <span id="rm-target" class="font-bold tabular-nums truncate" style="color: var(--text-secondary);">Target: 101.0 kg</span>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span id="rm-actual" class="font-extrabold text-[#D2F855] tabular-nums">Actual: 101.0 kg</span>
+                <span id="rm-delta" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#34D399]/15 text-[#34D399] tabular-nums">On Track</span>
+              </div>
+            </div>
+
+            <!-- Interactive Smooth Cubic Bezier SVG Chart -->
+            <div id="roadmap-svg-wrap" class="relative w-full aspect-[2/1] max-h-60 select-none" style="touch-action: pan-y;">
+              <svg id="roadmap-svg" viewBox="0 0 420 210" preserveAspectRatio="xMidYMid meet" class="w-full h-full overflow-visible"></svg>
+            </div>
+
+            <!-- Inline Quick Weight / Waist Logger -->
+            <form onsubmit="logRoadmapPoint(event)" class="grid grid-cols-3 gap-2 pt-2 border-t" style="border-color: var(--border-hairline);">
+              <input id="rm-log-wt" type="number" step="0.1" min="50" max="200" placeholder="Weight (kg)" class="bento-sub px-2.5 py-2 text-xs font-bold tabular-nums" style="color: var(--text-primary);" />
+              <input id="rm-log-waist" type="number" step="0.1" min="24" max="60" placeholder="Waist (in)" class="bento-sub px-2.5 py-2 text-xs font-bold tabular-nums" style="color: var(--text-primary);" />
+              <button type="submit" class="py-2 rounded-xl text-xs font-extrabold bg-[#D2F855] text-black active:scale-95">+ Log Point</button>
+            </form>
+          </div>
+
+          <!-- 3. RESTING BLOOD PRESSURE LOGGER & SAFETY GUARDRAILS -->
+          <div id="bp-section" class="bento p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold">Blood Pressure & Safety</h3>
+                <p class="text-[11px]" style="color: var(--text-secondary);">Rest 5 min before measuring</p>
+              </div>
+              <label class="ios-switch">
+                <input type="checkbox" id="stats-clearance-toggle" onchange="toggleMedicalClearance(this.checked)" />
+                <span class="ios-slider"></span>
+              </label>
+            </div>
+
+            <div id="bp-crisis-alert" class="hidden p-3.5 rounded-2xl bg-red-600 text-white space-y-1">
+              <p class="text-xs font-extrabold">🚨 HYPERTENSIVE CRISIS (≥180/120 mmHg)</p>
+              <p class="text-[11px] leading-relaxed">Do NOT exercise. Rest quietly 5 minutes, re-check, and seek urgent medical care immediately if symptoms occur.</p>
+            </div>
+
+            <form onsubmit="logBP(event)" class="grid grid-cols-2 gap-2">
+              <select id="bp-period" class="bento-sub px-3 py-2.5 text-xs font-bold" style="color: var(--text-primary);">
+                <option value="Morning">Morning (5:30 AM)</option>
+                <option value="Evening">Evening</option>
+              </select>
+              <input id="bp-sys" type="number" required min="70" max="260" placeholder="Systolic (e.g. 126)" class="bento-sub px-3 py-2.5 text-xs font-bold tabular-nums" style="color: var(--text-primary);" />
+              <input id="bp-dia" type="number" required min="40" max="160" placeholder="Diastolic (e.g. 82)" class="bento-sub px-3 py-2.5 text-xs font-bold tabular-nums" style="color: var(--text-primary);" />
+              <button type="submit" class="py-2.5 rounded-2xl text-xs font-extrabold bg-[#5B73F8] text-white active:scale-95">Log BP</button>
+            </form>
+
+            <div id="bp-history-list" class="space-y-1.5 max-h-40 overflow-y-auto"></div>
+          </div>
+
+          <!-- 4. PRIVATE LOCAL TRANSFORMATION PHOTO JOURNAL + COMPARISON SLIDER -->
+          <div class="bento p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-extrabold">Private Photo Journal</h3>
+                <p class="text-[11px]" style="color: var(--text-secondary);">100% local IndexedDB • Never uploaded</p>
+              </div>
+              <span class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#34D399]/15 text-[#34D399]">🔒 Device Only</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <select id="photo-angle" class="bento-sub px-2.5 py-2 text-xs font-bold" style="color: var(--text-primary);">
+                <option value="Front">Front</option>
+                <option value="Side">Side</option>
+                <option value="Back">Back</option>
+              </select>
+              <input id="photo-wt" type="number" step="0.1" placeholder="kg" class="bento-sub px-2.5 py-2 text-xs font-bold tabular-nums" style="color: var(--text-primary);" />
+              <label class="py-2 rounded-2xl text-xs font-extrabold bg-[#D2F855] text-black text-center cursor-pointer active:scale-95">
+                + Photo
+                <input type="file" accept="image/*" onchange="uploadProgressPhoto(event)" class="hidden" />
+              </label>
+            </div>
+
+            <div id="photo-compare-box" class="hidden space-y-1.5">
+              <div class="flex justify-between text-[10px] font-bold" style="color: var(--text-secondary);">
+                <span id="cmp-left-lbl">Week 1</span><span>Drag to Compare</span><span id="cmp-right-lbl">Latest</span>
+              </div>
+              <div class="relative w-full h-52 rounded-2xl overflow-hidden bg-black select-none">
+                <img id="cmp-img-right" class="absolute inset-0 w-full h-full object-cover" alt="Latest" />
+                <div id="cmp-left-mask" class="absolute inset-0 overflow-hidden" style="width: 50%;">
+                  <img id="cmp-img-left" class="w-full h-full object-cover" alt="Week 1" />
+                </div>
+                <input type="range" min="0" max="100" value="50" oninput="document.getElementById('cmp-left-mask').style.width = this.value + '%'"
+                  class="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-10" />
+              </div>
+            </div>
+
+            <div id="photo-grid" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+        </section>
+      </main>
+
+      <!-- ==================== FLOATING GLASSMORPHIC BOTTOM PILL NAV ==================== -->
+      <nav class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-24px)] max-w-md z-40" style="margin-bottom: env(safe-area-inset-bottom, 0px);">
+        <div class="rounded-full p-1.5 glass-bar border shadow-2xl grid grid-cols-5 gap-1"
+          style="background: var(--glass-nav); border-color: var(--border-hairline);">
+          <button data-tab="home" onclick="switchTab('home')" class="nav-btn min-h-[46px] rounded-full flex flex-col items-center justify-center transition">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i>
+            <span class="text-[10px] font-bold mt-0.5">Home</span>
+          </button>
+          <button data-tab="train" onclick="switchTab('train')" class="nav-btn min-h-[46px] rounded-full flex flex-col items-center justify-center transition">
+            <i data-lucide="dumbbell" class="w-4 h-4"></i>
+            <span class="text-[10px] font-bold mt-0.5">Train</span>
+          </button>
+          <button data-tab="diet" onclick="switchTab('diet')" class="nav-btn min-h-[46px] rounded-full flex flex-col items-center justify-center transition">
+            <i data-lucide="utensils" class="w-4 h-4"></i>
+            <span class="text-[10px] font-bold mt-0.5">Diet</span>
+          </button>
+          <button data-tab="timers" onclick="switchTab('timers')" class="nav-btn min-h-[46px] rounded-full flex flex-col items-center justify-center transition">
+            <i data-lucide="timer" class="w-4 h-4"></i>
+            <span class="text-[10px] font-bold mt-0.5">Timers</span>
+          </button>
+          <button data-tab="stats" onclick="switchTab('stats')" class="nav-btn min-h-[46px] rounded-full flex flex-col items-center justify-center transition">
+            <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+            <span class="text-[10px] font-bold mt-0.5">Stats</span>
+          </button>
+        </div>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- ==================== iOS BOTTOM SHEET: EXERCISE DETAIL (4 MODES) ==================== -->
+  <div id="ex-sheet" class="hidden fixed inset-0 z-[100] ios-sheet-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-lg rounded-t-[32px] sm:rounded-[32px] max-h-[92vh] overflow-y-auto border shadow-2xl"
+      style="background: var(--bg-card); border-color: var(--border-hairline);">
+      <!-- Grabber Handle -->
+      <div class="flex justify-center pt-3 pb-1"><div class="w-10 h-1 rounded-full bg-slate-500/40"></div></div>
+
+      <div class="px-5 pb-3 border-b flex items-center justify-between" style="border-color: var(--border-hairline);">
+        <div>
+          <span id="sheet-ex-muscle" class="text-[10px] font-extrabold uppercase tracking-wider text-[#D2F855]">Side Deltoids</span>
+          <h3 id="sheet-ex-name" class="text-base font-extrabold mt-0.5">Dumbbell Lateral Raise</h3>
+        </div>
+        <button onclick="closeExSheet()" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold" style="background: var(--bg-card-2);">✕</button>
+      </div>
+
+      <div class="p-4 space-y-3.5">
+        <!-- 4 Segmented Tabs -->
+        <div class="grid grid-cols-4 gap-1 p-1 rounded-2xl text-[10px] font-extrabold" style="background: var(--bg-card-2);">
+          <button id="exm-gym" onclick="setExSheetMode('gym')" class="py-2 rounded-xl transition">3s Gym</button>
+          <button id="exm-3d" onclick="setExSheetMode('3d')" class="py-2 rounded-xl transition">3D Clip</button>
+          <button id="exm-frames" onclick="setExSheetMode('frames')" class="py-2 rounded-xl transition">Start / End</button>
+          <button id="exm-custom" onclick="setExSheetMode('custom')" class="py-2 rounded-xl transition">Custom / AI</button>
+        </div>
+
+        <!-- Stage -->
+        <div id="sheet-stage" class="rounded-2xl overflow-hidden border" style="border-color: var(--border-hairline);"></div>
+
+        <!-- Cues -->
+        <div class="space-y-2">
+          <div class="bento-sub p-3">
+            <p class="text-[10px] font-extrabold uppercase text-[#5B73F8]">Technique</p>
+            <p id="sheet-ex-tech" class="text-xs mt-1 leading-relaxed" style="color: var(--text-secondary);"></p>
+          </div>
+          <div class="bento-sub p-3">
+            <p class="text-[10px] font-extrabold uppercase text-[#34D399]">BP-Safe Breathing</p>
+            <p id="sheet-ex-breath" class="text-xs mt-1 font-semibold"></p>
+          </div>
+          <div class="bento-sub p-3">
+            <p class="text-[10px] font-extrabold uppercase text-[#FF6B4A]">Avoid These Mistakes</p>
+            <p id="sheet-ex-mistake" class="text-xs mt-1" style="color: var(--text-secondary);"></p>
+          </div>
+        </div>
+
+        <button onclick="launchRestFromSheet()" class="w-full py-3.5 rounded-2xl text-xs font-extrabold bg-[#D2F855] text-black active:scale-95">
+          ⏱ Start 90s Rest in Dynamic Island
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== iOS BOTTOM SHEET: SETTINGS & BACKUP ==================== -->
+  <div id="settings-sheet" class="hidden fixed inset-0 z-[100] ios-sheet-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md rounded-t-[32px] sm:rounded-[32px] max-h-[90vh] overflow-y-auto p-5 border shadow-2xl space-y-4"
+      style="background: var(--bg-card); border-color: var(--border-hairline);">
+      <div class="flex justify-center -mt-2"><div class="w-10 h-1 rounded-full bg-slate-500/40"></div></div>
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">Settings & Backup</h3>
+        <button onclick="closeSettingsSheet()" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold" style="background: var(--bg-card-2);">✕</button>
+      </div>
+
+      <!-- Compact Offline Vault & Web App (PWA) Card -->
+      <div class="bento-sub p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-xs font-extrabold">Offline Vault &amp; Web App (PWA)</p>
+            <p id="vault-cached-meta" class="text-[10px]" style="color: var(--text-secondary);">0 / 44 cached • 22/22 3D Clips built-in</p>
+          </div>
+          <span id="vault-net-pill" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-[#34D399]/15 text-[#34D399]">● Online</span>
+        </div>
+
+        <div id="vault-prog-wrap" class="hidden space-y-1">
+          <div class="flex justify-between text-[10px] font-bold">
+            <span>Caching gym photos...</span>
+            <span id="vault-prog-pct" class="tabular-nums text-[#D2F855]">0%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+            <div id="vault-prog-bar" class="h-full bg-[#D2F855] transition-all duration-150" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="vault-sync-btn" onclick="syncAllGymPhotosOffline()" class="py-2.5 px-2 rounded-xl text-[11px] font-extrabold bg-[#D2F855] text-black active:scale-95">⬇ Sync 44 Gym Photos</button>
+          <button onclick="triggerPWAInstall()" class="py-2.5 px-2 rounded-xl text-[11px] font-extrabold bg-[#5B73F8] text-white active:scale-95">📲 Install Web App</button>
+        </div>
+
+        <div class="pt-2 border-t space-y-1.5" style="border-color: var(--border-hairline);">
+          <p class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--text-secondary);">Export PWA Hosting Pack</p>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="downloadPWAManifest()" class="py-1.5 rounded-xl text-[10px] font-extrabold bento active:scale-95">manifest.json</button>
+            <button onclick="downloadPWAServiceWorker()" class="py-1.5 rounded-xl text-[10px] font-extrabold bento active:scale-95">sw.js</button>
+            <button onclick="downloadPWAIcon()" class="py-1.5 rounded-xl text-[10px] font-extrabold bento active:scale-95">icon.svg</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="space-y-2.5">
+        <div class="bento-sub p-3 flex items-center justify-between">
+          <span class="text-xs font-bold">Auto-Start Rest on Set Check</span>
+          <label class="ios-switch"><input type="checkbox" id="set-autorest" onchange="toggleSetting('autoRest', this.checked)" /><span class="ios-slider"></span></label>
+        </div>
+        <div class="bento-sub p-3 flex items-center justify-between">
+          <span class="text-xs font-bold">Timer Audio Chimes</span>
+          <label class="ios-switch"><input type="checkbox" id="set-chimes" onchange="toggleSetting('audioChimes', this.checked)" /><span class="ios-slider"></span></label>
+        </div>
+        <div class="bento-sub p-3 flex items-center justify-between">
+          <span class="text-xs font-bold">Doctor BP Clearance</span>
+          <label class="ios-switch"><input type="checkbox" id="set-clearance" onchange="toggleMedicalClearance(this.checked)" /><span class="ios-slider"></span></label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 pt-2">
+        <button onclick="exportBackupJSON()" class="py-3 rounded-2xl text-xs font-extrabold bg-[#5B73F8] text-white active:scale-95">Export JSON</button>
+        <label class="py-3 rounded-2xl text-xs font-extrabold text-center cursor-pointer bento-sub active:scale-95">
+          Import JSON
+          <input type="file" accept="application/json" onchange="importBackupJSON(event)" class="hidden" />
+        </label>
+      </div>
+      <button onclick="resetAllLocalData()" class="w-full py-2.5 rounded-2xl text-xs font-extrabold text-[#FF6B4A] bg-[#FF6B4A]/10">Reset All Local Data</button>
+    </div>
+  </div>
+
+  <!-- ==================== iOS BOTTOM SHEET: QUICK STEPS LOGGER ==================== -->
+  <div id="steps-sheet" class="hidden fixed inset-0 z-[100] ios-sheet-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-sm rounded-t-[32px] sm:rounded-[32px] p-5 border shadow-2xl space-y-4"
+      style="background: var(--bg-card); border-color: var(--border-hairline);">
+      <div class="flex justify-center -mt-2"><div class="w-10 h-1 rounded-full bg-slate-500/40"></div></div>
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">Log Today's Steps</h3>
+        <button onclick="document.getElementById('steps-sheet').classList.add('hidden')" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-extrabold" style="background: var(--bg-card-2);">✕</button>
+      </div>
+      <input id="steps-input" type="number" step="100" class="w-full bento-sub px-4 py-3 text-lg font-extrabold tabular-nums" style="color: var(--text-primary);" />
+      <button onclick="saveSteps()" class="w-full py-3 rounded-2xl text-xs font-extrabold bg-[#D2F855] text-black">Save Steps</button>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT ENGINE ==================== -->
+  <script>
+    // =========================================================================
+    // 1. STATE, PERSISTENCE & INDEXEDDB (v2: media, photos, gymBlobs, customClips)
+    // =========================================================================
+    const STORE_KEY = 'ak_fit_ios18_bento_v5';
+    const EX_URL_KEY = 'ak_fit_free_ex_db_v5';
+    const TODAY = new Date().toISOString().split('T')[0];
+
+    const DEFAULT_STATE = {
+      theme: 'dark',
+      expandedDesktop: false,
+      profile: {
+        name: 'Akshay',
+        startWeight: 101.0,
+        currentWeight: 101.0,
+        goalWeight: 92.0,
+        medicallyCleared: false
+      },
+      settings: {
+        rampMode: true,
+        autoRest: true,
+        audioChimes: true
+      },
+      selectedTrainDay: 'Mon',
+      selectedDietDay: 'Mon',
+      activeDays: { '2026-12-19': true },
+      stepsByDay: { '2026-12-19': 6200 },
+      checklists: {},
+      workoutLogs: {},
+      dietLogs: {},
+      groceryChecked: {},
+      weightHistory: [{ date: '2026-12-19', weight: 101.0, waist: 39.5 }],
+      bpHistory: [],
+      plankHistory: [],
+      cardioHistory: []
+    };
+
+    let state = loadState();
+    let dbPromise = initDB();
+    let aiCache = {};
+    let gymBlobsCache = {};
+    let customClipsCache = {};
+    let poster3DCache = {};
+    let resolvedUrls = loadResolvedUrls();
+    let deferredInstallPrompt = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const p = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...p,
+          profile: { ...DEFAULT_STATE.profile, ...(p.profile || {}) },
+          settings: { ...DEFAULT_STATE.settings, ...(p.settings || {}) }
+        };
+      } catch { return structuredClone(DEFAULT_STATE); }
+    }
+    function saveState() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {} }
+    function loadResolvedUrls() { try { return JSON.parse(localStorage.getItem(EX_URL_KEY) || '{}'); } catch { return {}; } }
+
+    function initDB() {
+      return new Promise(res => {
+        try {
+          const req = indexedDB.open('AKFitIOS18Media', 2);
+          req.onupgradeneeded = e => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains('media')) db.createObjectStore('media', { keyPath: 'id' });
+            if (!db.objectStoreNames.contains('photos')) db.createObjectStore('photos', { keyPath: 'id' });
+            if (!db.objectStoreNames.contains('gymBlobs')) db.createObjectStore('gymBlobs', { keyPath: 'id' });
+            if (!db.objectStoreNames.contains('customClips')) db.createObjectStore('customClips', { keyPath: 'id' });
+          };
+          req.onsuccess = e => res(e.target.result);
+          req.onerror = () => res(null);
+        } catch { res(null); }
+      });
+    }
+
+    async function saveMediaDB(id, dataUrl) {
+      aiCache[id] = dataUrl;
+      const db = await dbPromise; if (!db) return;
+      return new Promise(r => { const tx = db.transaction('media', 'readwrite'); tx.objectStore('media').put({ id, dataUrl }); tx.oncomplete = () => r(); });
+    }
+    async function saveGymBlobDB(id, blob) {
+      gymBlobsCache[id] = URL.createObjectURL(blob);
+      const db = await dbPromise; if (!db || !db.objectStoreNames.contains('gymBlobs')) return;
+      return new Promise(r => { const tx = db.transaction('gymBlobs', 'readwrite'); tx.objectStore('gymBlobs').put({ id, blob }); tx.oncomplete = () => r(); });
+    }
+    async function saveCustomClipDB(id, dataUrl, mime) {
+      customClipsCache[id] = { dataUrl, mime };
+      const db = await dbPromise; if (!db || !db.objectStoreNames.contains('customClips')) return;
+      return new Promise(r => { const tx = db.transaction('customClips', 'readwrite'); tx.objectStore('customClips').put({ id, dataUrl, mime }); tx.oncomplete = () => r(); });
+    }
+    async function loadAllMediaDB() {
+      const db = await dbPromise; if (!db) return;
+      const readStore = (name, cb) => new Promise(r => {
+        if (!db.objectStoreNames.contains(name)) return r();
+        const tx = db.transaction(name, 'readonly');
+        const req = tx.objectStore(name).getAll();
+        req.onsuccess = () => { (req.result || []).forEach(cb); r(); };
+        req.onerror = () => r();
+      });
+      await readStore('media', i => { aiCache[i.id] = i.dataUrl; });
+      await readStore('gymBlobs', i => { if (i.blob) gymBlobsCache[i.id] = URL.createObjectURL(i.blob); else if (i.dataUrl) gymBlobsCache[i.id] = i.dataUrl; });
+      await readStore('customClips', i => { customClipsCache[i.id] = { dataUrl: i.dataUrl, mime: i.mime || '' }; });
+    }
+    async function savePhotoDB(obj) {
+      const db = await dbPromise; if (!db) return;
+      return new Promise(r => { const tx = db.transaction('photos', 'readwrite'); tx.objectStore('photos').put(obj); tx.oncomplete = () => r(); });
+    }
+    async function getAllPhotosDB() {
+      const db = await dbPromise; if (!db) return [];
+      return new Promise(r => {
+        const tx = db.transaction('photos', 'readonly');
+        const req = tx.objectStore('photos').getAll();
+        req.onsuccess = () => r(req.result || []);
+        req.onerror = () => r([]);
+      });
+    }
+    async function deletePhotoDB(id) {
+      const db = await dbPromise; if (!db) return;
+      return new Promise(r => { const tx = db.transaction('photos', 'readwrite'); tx.objectStore('photos').delete(id); tx.oncomplete = () => { renderPhotoJournal(); r(); }; });
+    }
+
+    // =========================================================================
+    // 2. VERIFIED FREE EXERCISE DB (22 EXERCISES + SIMILAR FALLBACKS)
+    // =========================================================================
+    const RAW_CDN = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/';
+    const JS_CDN = 'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/exercises/';
+
+    const EXERCISES = {
+      incline_db_press: { id: 'incline_db_press', dbId: 'Incline_Dumbbell_Press', simId: 'Dumbbell_Bench_Press', q: 'incline dumbbell press', name: 'Incline Dumbbell Press', muscle: 'Upper Chest', group: 'chest', sets: 3, reps: '12', rest: 90, tech: '30° bench. Retract shoulder blades, lower dumbbells smoothly to upper chest, press with control.', breath: 'Inhale lowering; exhale pressing up.', mistake: 'Flaring elbows to 90°.' },
+      machine_chest_press: { id: 'machine_chest_press', dbId: 'Leverage_Chest_Press', simId: 'Incline_Dumbbell_Press', q: 'leverage chest press', name: 'Machine Chest Press', muscle: 'Mid Chest', group: 'chest', sets: 3, reps: '12', rest: 90, tech: 'Handles aligned with mid-chest. Press forward smoothly without locking elbows.', breath: 'Exhale pushing; inhale returning.', mistake: 'Shrugging shoulders.' },
+      cable_chest_fly: { id: 'cable_chest_fly', dbId: 'Cable_Crossover', simId: 'Dumbbell_Flyes', q: 'cable crossover', name: 'Cable Crossover / Fly', muscle: 'Chest', group: 'chest', sets: 2, reps: '15', rest: 60, tech: 'Staggered stance, slight elbow bend, bring handles together in wide arc.', breath: 'Exhale squeezing; inhale opening.', mistake: 'Turning fly into a heavy press.' },
+      db_lateral_raise: { id: 'db_lateral_raise', dbId: 'Side_Lateral_Raise', simId: 'Seated_Side_Lateral_Raise', q: 'side lateral raise', name: 'Dumbbell Lateral Raise', muscle: 'Side Deltoids', group: 'side', sets: 4, reps: '15', rest: 60, tech: 'Soft elbow bend, raise dumbbells to shoulder height, pause 1s, lower slowly.', breath: 'Exhale lifting; inhale lowering.', mistake: 'Swinging torso or shrugging traps.' },
+      triceps_rope: { id: 'triceps_rope', dbId: 'Triceps_Pushdown_-_Rope_Attachment', simId: 'Triceps_Pushdown', q: 'triceps pushdown rope', name: 'Triceps Pushdown - Rope', muscle: 'Triceps', group: 'arms', sets: 3, reps: '12', rest: 60, tech: 'Pin elbows to ribs, push rope down and spread ends apart at bottom.', breath: 'Exhale pushing down; inhale up.', mistake: 'Elbows drifting forward.' },
+      lat_pulldown: { id: 'lat_pulldown', dbId: 'Wide-Grip_Lat_Pulldown', simId: 'Close-Grip_Front_Lat_Pulldown', q: 'wide-grip lat pulldown', name: 'Wide-Grip Lat Pulldown', muscle: 'Wide Lats', group: 'lats', sets: 4, reps: '12', rest: 90, tech: 'Grip slightly wider than shoulders. Drive elbows down toward ribs to upper chest.', breath: 'Exhale pulling down; inhale up.', mistake: 'Pulling behind neck or swinging.' },
+      seated_cable_row: { id: 'seated_cable_row', dbId: 'Seated_Cable_Rows', simId: 'One-Arm_Dumbbell_Row', q: 'seated cable rows', name: 'Seated Cable Rows', muscle: 'Mid Back & Lats', group: 'lats', sets: 3, reps: '12', rest: 90, tech: 'Sit tall, pull handle to lower ribs squeezing shoulder blades together.', breath: 'Exhale pulling; inhale extending.', mistake: 'Rounding lower back.' },
+      face_pull: { id: 'face_pull', dbId: 'Face_Pull', simId: 'Reverse_Flyes', q: 'face pull', name: 'Face Pull', muscle: 'Rear Deltoids', group: 'rear', sets: 3, reps: '15', rest: 60, tech: 'Pull rope toward forehead while externally rotating thumbs backward.', breath: 'Exhale pulling; inhale returning.', mistake: 'Using heavy weight and leaning back.' },
+      db_bicep_curl: { id: 'db_bicep_curl', dbId: 'Dumbbell_Bicep_Curl', simId: 'Dumbbell_Alternate_Bicep_Curl', q: 'dumbbell bicep curl', name: 'Dumbbell Bicep Curl', muscle: 'Biceps', group: 'arms', sets: 3, reps: '12', rest: 60, tech: 'Elbows tucked at sides. Curl smoothly with palms up and control descent.', breath: 'Exhale curling; inhale lowering.', mistake: 'Swinging hips.' },
+      hammer_curl: { id: 'hammer_curl', dbId: 'Alternate_Hammer_Curl', simId: 'Dumbbell_Bicep_Curl', q: 'hammer curl', name: 'Alternate Hammer Curl', muscle: 'Brachialis & Arms', group: 'arms', sets: 2, reps: '12', rest: 60, tech: 'Neutral palms-in grip. Alternate smooth curls keeping wrists straight.', breath: 'Exhale lifting; inhale lowering.', mistake: 'Rushing descent.' },
+      goblet_squat: { id: 'goblet_squat', dbId: 'Goblet_Squat', simId: 'Dumbbell_Squat', q: 'goblet squat', name: 'Goblet Squat', muscle: 'Quads & Glutes', group: 'legs', sets: 3, reps: '12', rest: 90, tech: 'Hold dumbbell at chest. Sit hips down keeping chest tall, stand smoothly.', breath: 'Inhale down; exhale up. Never hold breath.', mistake: 'Knees caving inward.' },
+      leg_press: { id: 'leg_press', dbId: 'Leg_Press', simId: 'Barbell_Squat', q: 'leg press', name: 'Leg Press', muscle: 'Quads & Hams', group: 'legs', sets: 3, reps: '12', rest: 90, tech: 'Feet shoulder-width. Lower to ~90° knee bend, press without locking knees.', breath: 'Inhale lowering; exhale pressing.', mistake: 'Holding breath or lifting lower back.' },
+      leg_ext: { id: 'leg_ext', dbId: 'Leg_Extensions', simId: 'Dumbbell_Lunges', q: 'leg extensions', name: 'Leg Extensions', muscle: 'Quads', group: 'legs', sets: 2, reps: '15', rest: 60, tech: 'Extend legs smoothly, pause 1s at top, lower with control.', breath: 'Exhale extending; inhale down.', mistake: 'Kicking weight rapidly.' },
+      leg_curl: { id: 'leg_curl', dbId: 'Lying_Leg_Curls', simId: 'Seated_Leg_Curl', q: 'lying leg curls', name: 'Lying Leg Curls', muscle: 'Hamstrings', group: 'legs', sets: 3, reps: '12', rest: 60, tech: 'Keep hips flat on pad, curl toward glutes smoothly.', breath: 'Exhale curling; inhale extending.', mistake: 'Lifting hips off pad.' },
+      calf_raise: { id: 'calf_raise', dbId: 'Standing_Calf_Raises', simId: 'Seated_Calf_Raise', q: 'standing calf raises', name: 'Standing Calf Raises', muscle: 'Calves', group: 'legs', sets: 3, reps: '15', rest: 45, tech: 'Press onto balls of feet, pause 1s, lower gently.', breath: 'Exhale up; inhale down.', mistake: 'Bouncing rapidly.' },
+      dead_bug: { id: 'dead_bug', dbId: 'Dead_Bug', simId: 'Air_Bike', q: 'dead bug', fq: 'air bike', name: 'Dead Bug (BP-Safe Core)', muscle: 'Deep Core', group: 'core', sets: 3, reps: '10/side', rest: 45, tech: 'Lower back flat on mat. Extend opposite arm and leg slowly.', breath: 'Exhale extending; inhale returning.', mistake: 'Arching lower back.' },
+      cable_lat_raise: { id: 'cable_lat_raise', dbId: 'Cable_Seated_Lateral_Raise', simId: 'Side_Lateral_Raise', q: 'cable lateral raise', name: 'Side Lateral Raise Cable', muscle: 'Side Deltoids', group: 'side', sets: 4, reps: '15', rest: 60, tech: 'Low pulley. Sweep arm out to shoulder height with constant tension.', breath: 'Exhale raising; inhale lowering.', mistake: 'Using torso momentum.' },
+      reverse_fly: { id: 'reverse_fly', dbId: 'Reverse_Machine_Flyes', simId: 'Reverse_Flyes', q: 'reverse machine flyes', name: 'Reverse Flyes / Rear Delt', muscle: 'Rear Deltoids', group: 'rear', sets: 4, reps: '15', rest: 60, tech: 'Chest against pad. Sweep arms back in wide arc targeting rear delts.', breath: 'Exhale opening; inhale returning.', mistake: 'Shrugging traps.' },
+      straight_arm_pd: { id: 'straight_arm_pd', dbId: 'Straight-Arm_Pulldown', simId: 'Wide-Grip_Lat_Pulldown', q: 'straight-arm pulldown', name: 'Straight-Arm Pulldown', muscle: 'Lats (V-Taper)', group: 'lats', sets: 3, reps: '15', rest: 60, tech: 'Slight hinge, arms nearly straight. Pull bar down to thighs engaging lats.', breath: 'Exhale pulling; inhale returning.', mistake: 'Bending elbows into a pushdown.' },
+      db_triceps_ext: { id: 'db_triceps_ext', dbId: 'Standing_Dumbbell_Triceps_Extension', simId: 'Triceps_Pushdown_-_Rope_Attachment', q: 'triceps extension', name: 'Standing DB Triceps Ext', muscle: 'Triceps', group: 'arms', sets: 3, reps: '12', rest: 60, tech: 'Hold dumbbell overhead with elbows tucked. Lower behind head, extend smoothly.', breath: 'Exhale extending; inhale lowering.', mistake: 'Flaring elbows wide.' },
+      treadmill: { id: 'treadmill', dbId: 'Walking,_Treadmill', simId: 'Jogging-Treadmill', q: 'treadmill', name: 'Brisk Treadmill Walking', muscle: 'BP-Safe Cardio', group: 'cardio', sets: 1, reps: '30–40 min', rest: 0, recovery: true, tech: 'Brisk pace where you can speak in full sentences (RPE 12–13 Talk Test).', breath: 'Steady rhythmic breathing.', mistake: 'Sprinting or gripping rails tightly.' },
+      bike: { id: 'bike', dbId: 'Bicycling,_Stationary', simId: 'Bicycling', q: 'bicycling stationary', name: 'Stationary Cycling', muscle: 'Low-Impact Cardio', group: 'cardio', sets: 1, reps: '15–25 min', rest: 0, recovery: true, tech: 'Moderate resistance, 75–85 RPM, upright posture.', breath: 'Steady breathing.', mistake: 'Excessive resistance.' }
+    };
+
+    const SPLIT = {
+      Mon: { title: 'Monday — Upper Chest & Side Delts', focus: 'Chest fullness + side delt width', ids: ['incline_db_press', 'machine_chest_press', 'cable_chest_fly', 'db_lateral_raise', 'triceps_rope'] },
+      Tue: { title: 'Tuesday — Wide Lats & Rear Delts', focus: 'V-taper back width & biceps', ids: ['lat_pulldown', 'seated_cable_row', 'face_pull', 'db_bicep_curl', 'hammer_curl'] },
+      Wed: { title: 'Wednesday — Legs & BP-Safe Core', focus: 'Balanced lower body & core stability', ids: ['goblet_squat', 'leg_press', 'leg_ext', 'leg_curl', 'calf_raise', 'dead_bug'] },
+      Thu: { title: 'Thursday — Active Recovery', focus: '30–40 min brisk walk & mobility', ids: ['treadmill', 'bike'] },
+      Fri: { title: 'Friday — Broad Shoulders Priority', focus: 'Side/rear delts + upper chest + lats', ids: ['cable_lat_raise', 'db_lateral_raise', 'reverse_fly', 'incline_db_press', 'lat_pulldown'] },
+      Sat: { title: 'Saturday — V-Taper Back & Arms', focus: 'Lats, rear delts & arm definition', ids: ['seated_cable_row', 'straight_arm_pd', 'face_pull', 'db_triceps_ext', 'hammer_curl'] },
+      Sun: { title: 'Sunday — Rest & Weekly Review', focus: 'Weigh-in, BP check & ₹70 grocery prep', ids: ['treadmill'] }
+    };
+
+    function getExUrls(key) {
+      const ex = EXERCISES[key];
+      const base = resolvedUrls[key] || {
+        s: `${RAW_CDN}${ex?.dbId || 'Side_Lateral_Raise'}/0.jpg`,
+        e: `${RAW_CDN}${ex?.dbId || 'Side_Lateral_Raise'}/1.jpg`,
+        sFb: `${JS_CDN}${ex?.dbId || 'Side_Lateral_Raise'}/0.jpg`,
+        eFb: `${JS_CDN}${ex?.dbId || 'Side_Lateral_Raise'}/1.jpg`
+      };
+      return {
+        s: gymBlobsCache[`${key}_s`] || base.s,
+        e: gymBlobsCache[`${key}_e`] || base.e,
+        sFb: base.sFb,
+        eFb: base.eFb,
+        simS: `${JS_CDN}${ex?.simId || 'Side_Lateral_Raise'}/0.jpg`,
+        simE: `${JS_CDN}${ex?.simId || 'Side_Lateral_Raise'}/1.jpg`
+      };
+    }
+
+    // =========================================================================
+    // 2B. ZERO-DEPENDENCY 3D ANATOMICAL ATHLETE ENGINE (100% OFFLINE & ONLINE)
+    // =========================================================================
+    function project3D(p, yawRad, pitchRad, w, h) {
+      const cy = Math.cos(yawRad), sy = Math.sin(yawRad);
+      const x1 = p[0] * cy + p[2] * sy;
+      const z1 = -p[0] * sy + p[2] * cy;
+      const cp = Math.cos(pitchRad), sp = Math.sin(pitchRad);
+      const y2 = p[1] * cp - z1 * sp;
+      const z2 = p[1] * sp + z1 * cp;
+      const f = (Math.min(w, h) * 1.12) / (4.6 - z2);
+      return { x: w * 0.5 + x1 * f, y: h * 0.54 - y2 * f, z: z2, s: f };
+    }
+
+    function getExercisePose3D(exId, phase01) {
+      const c = 0.5 - 0.5 * Math.cos(phase01 * Math.PI * 2);
+      const w = Math.sin(phase01 * Math.PI * 2);
+      const j = {
+        head: [0, 1.48, 0], neck: [0, 1.24, 0], chest: [0, 0.96, 0.04], pelvis: [0, 0.25, 0],
+        lSh: [-0.40, 1.15, 0], rSh: [0.40, 1.15, 0],
+        lEl: [-0.46, 0.72, 0.05], rEl: [0.46, 0.72, 0.05],
+        lWr: [-0.48, 0.34, 0.12], rWr: [0.48, 0.34, 0.12],
+        lHip: [-0.18, 0.20, 0], rHip: [0.18, 0.20, 0],
+        lKn: [-0.20, -0.42, 0.04], rKn: [0.20, -0.42, 0.04],
+        lAn: [-0.20, -1.02, 0], rAn: [0.20, -1.02, 0]
+      };
+      let prop = 'dumbbells', highlight = ['side'];
+
+      switch (exId) {
+        case 'db_lateral_raise':
+          highlight = ['side']; prop = 'dumbbells';
+          j.lEl = [-0.46 - 0.36 * c, 0.72 + 0.42 * c, 0.08]; j.rEl = [0.46 + 0.36 * c, 0.72 + 0.42 * c, 0.08];
+          j.lWr = [-0.48 - 0.68 * c, 0.36 + 0.76 * c, 0.14]; j.rWr = [0.48 + 0.68 * c, 0.36 + 0.76 * c, 0.14];
+          break;
+        case 'cable_lat_raise':
+          highlight = ['side']; prop = 'cable_low';
+          j.rEl = [0.46 + 0.38 * c, 0.72 + 0.43 * c, 0.08];
+          j.rWr = [0.48 + 0.70 * c, 0.36 + 0.78 * c, 0.12];
+          break;
+        case 'incline_db_press':
+          highlight = ['chest', 'side']; prop = 'incline_bench';
+          j.head = [0, 1.16, -0.45]; j.neck = [0, 0.96, -0.32]; j.chest = [0, 0.72, -0.18]; j.pelvis = [0, 0.18, 0.12];
+          j.lSh = [-0.38, 0.88, -0.26]; j.rSh = [0.38, 0.88, -0.26];
+          j.lEl = [-0.66 + 0.22 * c, 0.82 + 0.32 * c, -0.10 + 0.30 * c]; j.rEl = [0.66 - 0.22 * c, 0.82 + 0.32 * c, -0.10 + 0.30 * c];
+          j.lWr = [-0.54 + 0.30 * c, 1.04 + 0.46 * c, 0.05 + 0.40 * c]; j.rWr = [0.54 - 0.30 * c, 1.04 + 0.46 * c, 0.05 + 0.40 * c];
+          j.lKn = [-0.22, 0.05, 0.62]; j.rKn = [0.22, 0.05, 0.62]; j.lAn = [-0.22, -0.62, 0.62]; j.rAn = [0.22, -0.62, 0.62];
+          break;
+        case 'machine_chest_press':
+          highlight = ['chest']; prop = 'cable_handles';
+          j.lEl = [-0.62 + 0.24 * c, 0.94, 0.02 + 0.36 * c]; j.rEl = [0.62 - 0.24 * c, 0.94, 0.02 + 0.36 * c];
+          j.lWr = [-0.52 + 0.28 * c, 0.96, 0.24 + 0.56 * c]; j.rWr = [0.52 - 0.28 * c, 0.96, 0.24 + 0.56 * c];
+          break;
+        case 'cable_chest_fly':
+          highlight = ['chest']; prop = 'cable_handles';
+          j.lEl = [-0.82 + 0.42 * c, 0.98, 0.02 + 0.42 * c]; j.rEl = [0.82 - 0.42 * c, 0.98, 0.02 + 0.42 * c];
+          j.lWr = [-1.05 + 0.92 * c, 0.96, 0.08 + 0.66 * c]; j.rWr = [1.05 - 0.92 * c, 0.96, 0.08 + 0.66 * c];
+          break;
+        case 'triceps_rope':
+          highlight = ['arms']; prop = 'cable_high';
+          j.lEl = [-0.34, 0.78, 0.14]; j.rEl = [0.34, 0.78, 0.14];
+          j.lWr = [-0.24 - 0.12 * c, 1.02 - 0.62 * c, 0.38 - 0.10 * c]; j.rWr = [0.24 + 0.12 * c, 1.02 - 0.62 * c, 0.38 - 0.10 * c];
+          break;
+        case 'lat_pulldown':
+          highlight = ['lats', 'rear']; prop = 'lat_bar';
+          j.lEl = [-0.58 - 0.06 * c, 1.48 - 0.68 * c, 0.08]; j.rEl = [0.58 + 0.06 * c, 1.48 - 0.68 * c, 0.08];
+          j.lWr = [-0.72, 1.82 - 0.72 * c, 0.10]; j.rWr = [0.72, 1.82 - 0.72 * c, 0.10];
+          j.lKn = [-0.22, 0.15, 0.54]; j.rKn = [0.22, 0.15, 0.54]; j.lAn = [-0.22, -0.55, 0.54]; j.rAn = [0.22, -0.55, 0.54];
+          break;
+        case 'seated_cable_row':
+          highlight = ['lats', 'rear']; prop = 'cable_mid';
+          j.lEl = [-0.36, 0.78, 0.34 - 0.62 * c]; j.rEl = [0.36, 0.78, 0.34 - 0.62 * c];
+          j.lWr = [-0.14, 0.76, 0.72 - 0.52 * c]; j.rWr = [0.14, 0.76, 0.72 - 0.52 * c];
+          j.lKn = [-0.22, 0.18, 0.56]; j.rKn = [0.22, 0.18, 0.56]; j.lAn = [-0.22, -0.45, 0.72]; j.rAn = [0.22, -0.45, 0.72];
+          break;
+        case 'face_pull':
+          highlight = ['rear', 'side']; prop = 'cable_high';
+          j.lEl = [-0.32 - 0.42 * c, 1.08 + 0.08 * c, 0.42 - 0.44 * c]; j.rEl = [0.32 + 0.42 * c, 1.08 + 0.08 * c, 0.42 - 0.44 * c];
+          j.lWr = [-0.16 - 0.28 * c, 1.18 + 0.14 * c, 0.78 - 0.56 * c]; j.rWr = [0.16 + 0.28 * c, 1.18 + 0.14 * c, 0.78 - 0.56 * c];
+          break;
+        case 'reverse_fly':
+          highlight = ['rear']; prop = 'cable_handles';
+          j.lEl = [-0.36 - 0.48 * c, 1.02, 0.46 - 0.62 * c]; j.rEl = [0.36 + 0.48 * c, 1.02, 0.46 - 0.62 * c];
+          j.lWr = [-0.20 - 0.85 * c, 1.02, 0.76 - 0.88 * c]; j.rWr = [0.20 + 0.85 * c, 1.02, 0.76 - 0.88 * c];
+          break;
+        case 'straight_arm_pd':
+          highlight = ['lats']; prop = 'lat_bar';
+          j.lEl = [-0.38, 1.24 - 0.54 * c, 0.42 - 0.24 * c]; j.rEl = [0.38, 1.24 - 0.54 * c, 0.42 - 0.24 * c];
+          j.lWr = [-0.38, 1.32 - 0.96 * c, 0.76 - 0.54 * c]; j.rWr = [0.38, 1.32 - 0.96 * c, 0.76 - 0.54 * c];
+          break;
+        case 'db_bicep_curl':
+        case 'hammer_curl':
+          highlight = ['arms']; prop = 'dumbbells';
+          j.lEl = [-0.42, 0.72, 0.06]; j.rEl = [0.42, 0.72, 0.06];
+          j.lWr = [-0.42, 0.34 + 0.72 * c, 0.12 + 0.24 * c]; j.rWr = [0.42, 0.34 + 0.72 * c, 0.12 + 0.24 * c];
+          break;
+        case 'db_triceps_ext':
+          highlight = ['arms']; prop = 'dumbbells';
+          j.lEl = [-0.22, 1.56, 0.04]; j.rEl = [0.22, 1.56, 0.04];
+          j.lWr = [-0.14, 1.30 + 0.62 * c, -0.22 + 0.24 * c]; j.rWr = [0.14, 1.30 + 0.62 * c, -0.22 + 0.24 * c];
+          break;
+        case 'goblet_squat':
+          highlight = ['legs']; prop = 'goblet';
+          const drop = 0.52 * c;
+          j.head[1] -= drop; j.neck[1] -= drop; j.chest[1] -= drop; j.pelvis[1] -= drop; j.pelvis[2] -= 0.18 * c;
+          j.lSh[1] -= drop; j.rSh[1] -= drop; j.lHip[1] -= drop; j.rHip[1] -= drop;
+          j.lEl = [-0.26, 0.88 - drop, 0.24]; j.rEl = [0.26, 0.88 - drop, 0.24];
+          j.lWr = [-0.12, 1.02 - drop, 0.34]; j.rWr = [0.12, 1.02 - drop, 0.34];
+          j.lKn = [-0.28, -0.42 + 0.05 * c, 0.06 + 0.38 * c]; j.rKn = [0.28, -0.42 + 0.05 * c, 0.06 + 0.38 * c];
+          break;
+        case 'leg_press':
+          highlight = ['legs']; prop = 'sled';
+          j.head = [0, 0.62, -0.68]; j.neck = [0, 0.48, -0.54]; j.chest = [0, 0.30, -0.34]; j.pelvis = [0, -0.10, -0.05];
+          j.lSh = [-0.36, 0.42, -0.48]; j.rSh = [0.36, 0.42, -0.48];
+          j.lEl = [-0.40, 0.08, -0.25]; j.rEl = [0.40, 0.08, -0.25]; j.lWr = [-0.38, -0.05, 0.08]; j.rWr = [0.38, -0.05, 0.08];
+          j.lKn = [-0.22, 0.30 + 0.15 * c, 0.14 + 0.32 * c]; j.rKn = [0.22, 0.30 + 0.15 * c, 0.14 + 0.32 * c];
+          j.lAn = [-0.22, 0.56 + 0.36 * c, 0.42 + 0.42 * c]; j.rAn = [0.22, 0.56 + 0.36 * c, 0.42 + 0.42 * c];
+          break;
+        case 'leg_ext':
+          highlight = ['legs']; prop = 'bench';
+          j.lKn = [-0.20, 0.18, 0.52]; j.rKn = [0.20, 0.18, 0.52];
+          j.lAn = [-0.20, -0.42 + 0.60 * c, 0.52 + 0.46 * c]; j.rAn = [0.20, -0.42 + 0.60 * c, 0.52 + 0.46 * c];
+          break;
+        case 'leg_curl':
+          highlight = ['legs']; prop = 'mat';
+          j.head = [0, 0.05, 0.85]; j.neck = [0, 0.0, 0.62]; j.chest = [0, -0.04, 0.35]; j.pelvis = [0, -0.06, -0.15];
+          j.lSh = [-0.36, -0.02, 0.52]; j.rSh = [0.36, -0.02, 0.52];
+          j.lKn = [-0.20, -0.08, -0.68]; j.rKn = [0.20, -0.08, -0.68];
+          j.lAn = [-0.20, -0.08 + 0.56 * c, -1.20 + 0.42 * c]; j.rAn = [0.20, -0.08 + 0.56 * c, -1.20 + 0.42 * c];
+          break;
+        case 'calf_raise':
+          highlight = ['legs']; prop = 'none';
+          const lift = 0.18 * c;
+          Object.keys(j).forEach(k => { if (k !== 'lAn' && k !== 'rAn') j[k][1] += lift; });
+          break;
+        case 'dead_bug':
+          highlight = ['core']; prop = 'mat';
+          j.head = [0, -0.68, -0.82]; j.neck = [0, -0.72, -0.60]; j.chest = [0, -0.74, -0.32]; j.pelvis = [0, -0.74, 0.18];
+          j.lSh = [-0.34, -0.70, -0.48]; j.rSh = [0.34, -0.70, -0.48];
+          j.lWr = [-0.30, -0.05 - 0.52 * c, -0.48 - 0.48 * c]; j.rWr = [0.30, -0.05, -0.48];
+          j.lEl = [-0.32, -0.38 - 0.25 * c, -0.48 - 0.24 * c]; j.rEl = [0.32, -0.38, -0.48];
+          j.lHip = [-0.18, -0.74, 0.18]; j.rHip = [0.18, -0.74, 0.18];
+          j.lKn = [-0.18, -0.22, 0.22]; j.rKn = [0.18, -0.22 - 0.36 * c, 0.22 + 0.42 * c];
+          j.lAn = [-0.18, -0.20, 0.62]; j.rAn = [0.18, -0.20 - 0.44 * c, 0.62 + 0.48 * c];
+          break;
+        case 'treadmill':
+        case 'bike':
+          highlight = ['legs', 'core']; prop = exId;
+          j.lKn = [-0.20, -0.40 + 0.18 * w, 0.08 + 0.24 * w]; j.rKn = [0.20, -0.40 - 0.18 * w, 0.08 - 0.24 * w];
+          j.lAn = [-0.20, -1.00 + 0.14 * Math.max(0, w), 0.22 * w]; j.rAn = [0.20, -1.00 + 0.14 * Math.max(0, -w), -0.22 * w];
+          j.lWr = [-0.44, 0.56 - 0.14 * w, 0.20 - 0.20 * w]; j.rWr = [0.44, 0.56 + 0.14 * w, 0.20 + 0.20 * w];
+          break;
+      }
+      return { j, prop, highlight };
+    }
+
+    function drawShadedLimb3D(ctx, a, b, r, color, glow = false) {
+      ctx.save();
+      ctx.lineCap = 'round';
+      if (glow) { ctx.shadowColor = '#FF4D2E'; ctx.shadowBlur = 16; }
+      ctx.strokeStyle = color;
+      ctx.lineWidth = r;
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = glow ? 'rgba(255,220,200,0.55)' : 'rgba(255,255,255,0.22)';
+      ctx.lineWidth = Math.max(1.5, r * 0.26);
+      ctx.beginPath(); ctx.moveTo(a.x - r * 0.18, a.y - r * 0.12); ctx.lineTo(b.x - r * 0.18, b.y - r * 0.12); ctx.stroke();
+      ctx.restore();
+    }
+
+    function render3DExerciseFrame(ctx, exId, phase01, orbitDeg, w, h) {
+      const yawRad = (orbitDeg * Math.PI) / 180;
+      const pitchRad = 0.14;
+      ctx.save();
+
+      // Studio radial backdrop
+      const bg = ctx.createRadialGradient(w * 0.5, h * 0.42, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.72);
+      bg.addColorStop(0, '#1E2230'); bg.addColorStop(1, '#090A0F');
+      ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
+
+      // 3D Studio Floor Grid
+      ctx.strokeStyle = 'rgba(91, 115, 248, 0.18)'; ctx.lineWidth = 1;
+      for (let g = -1.6; g <= 1.61; g += 0.4) {
+        const p1 = project3D([g, -1.06, -1.6], yawRad, pitchRad, w, h);
+        const p2 = project3D([g, -1.06, 1.6], yawRad, pitchRad, w, h);
+        ctx.beginPath(); ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y); ctx.stroke();
+        const p3 = project3D([-1.6, -1.06, g], yawRad, pitchRad, w, h);
+        const p4 = project3D([1.6, -1.06, g], yawRad, pitchRad, w, h);
+        ctx.beginPath(); ctx.moveTo(p3.x, p3.y); ctx.lineTo(p4.x, p4.y); ctx.stroke();
+      }
+
+      const { j, prop, highlight } = getExercisePose3D(exId, phase01);
+      const P = {};
+      Object.keys(j).forEach(k => { P[k] = project3D(j[k], yawRad, pitchRad, w, h); });
+      const sc = P.chest.s * 0.085;
+      const isHi = g => highlight.includes(g);
+      const bodyCol = '#8E99AD', hiCol = '#FF4D2E';
+
+      // Equipment Props
+      if (prop === 'lat_bar') {
+        drawShadedLimb3D(ctx, P.lWr, P.rWr, Math.max(4, sc * 0.45), '#D2F855', false);
+      } else if (prop === 'incline_bench' || prop === 'bench') {
+        const b1 = project3D([0, 0.12, 0.25], yawRad, pitchRad, w, h);
+        const b2 = project3D([0, 1.05, -0.42], yawRad, pitchRad, w, h);
+        drawShadedLimb3D(ctx, b1, b2, Math.max(12, sc * 1.4), '#272B38', false);
+      } else if (prop === 'sled') {
+        const s1 = project3D([-0.35, 0.72, 0.62], yawRad, pitchRad, w, h);
+        const s2 = project3D([0.35, 0.72, 0.62], yawRad, pitchRad, w, h);
+        drawShadedLimb3D(ctx, s1, s2, Math.max(10, sc * 1.2), '#334155', false);
+      } else if (prop === 'mat') {
+        const m1 = project3D([-0.55, -0.82, -1.1], yawRad, pitchRad, w, h);
+        const m2 = project3D([0.55, -0.82, 1.1], yawRad, pitchRad, w, h);
+        drawShadedLimb3D(ctx, m1, m2, Math.max(8, sc * 1.0), '#1E293B', false);
+      }
+
+      // Depth-sorted limbs
+      const segs = [
+        { a: P.lHip, b: P.lKn, r: sc * 1.35, c: isHi('legs') ? hiCol : bodyCol, hi: isHi('legs'), z: (P.lHip.z + P.lKn.z) / 2 },
+        { a: P.rHip, b: P.rKn, r: sc * 1.35, c: isHi('legs') ? hiCol : bodyCol, hi: isHi('legs'), z: (P.rHip.z + P.rKn.z) / 2 },
+        { a: P.lKn, b: P.lAn, r: sc * 1.05, c: isHi('legs') ? hiCol : bodyCol, hi: isHi('legs'), z: (P.lKn.z + P.lAn.z) / 2 },
+        { a: P.rKn, b: P.rAn, r: sc * 1.05, c: isHi('legs') ? hiCol : bodyCol, hi: isHi('legs'), z: (P.rKn.z + P.rAn.z) / 2 },
+        { a: P.lSh, b: P.lEl, r: sc * 1.05, c: isHi('arms') ? hiCol : bodyCol, hi: isHi('arms'), z: (P.lSh.z + P.lEl.z) / 2 },
+        { a: P.rSh, b: P.rEl, r: sc * 1.05, c: isHi('arms') ? hiCol : bodyCol, hi: isHi('arms'), z: (P.rSh.z + P.rEl.z) / 2 },
+        { a: P.lEl, b: P.lWr, r: sc * 0.85, c: bodyCol, hi: false, z: (P.lEl.z + P.lWr.z) / 2 },
+        { a: P.rEl, b: P.rWr, r: sc * 0.85, c: bodyCol, hi: false, z: (P.rEl.z + P.rWr.z) / 2 }
+      ].sort((x, y) => x.z - y.z);
+
+      // Sculpted V-Taper Torso
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(P.lSh.x, P.lSh.y); ctx.lineTo(P.rSh.x, P.rSh.y);
+      ctx.lineTo(P.rHip.x, P.rHip.y); ctx.lineTo(P.lHip.x, P.lHip.y);
+      ctx.closePath();
+      const torsoHi = isHi('chest') || isHi('lats') || isHi('core');
+      if (torsoHi) { ctx.shadowColor = hiCol; ctx.shadowBlur = 18; }
+      ctx.fillStyle = torsoHi ? 'rgba(255, 77, 46, 0.88)' : '#6C7689';
+      ctx.fill();
+      ctx.restore();
+
+      segs.forEach(s => drawShadedLimb3D(ctx, s.a, s.b, Math.max(4, s.r), s.c, s.hi));
+
+      // Deltoid Caps
+      [P.lSh, P.rSh].forEach(sh => {
+        ctx.save();
+        const shHi = isHi('side') || isHi('rear');
+        if (shHi) { ctx.shadowColor = hiCol; ctx.shadowBlur = 18; }
+        ctx.fillStyle = shHi ? hiCol : '#9AA5B8';
+        ctx.beginPath(); ctx.arc(sh.x, sh.y, Math.max(6, sc * 0.92), 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      });
+
+      // Head
+      ctx.fillStyle = '#B2BCCF';
+      ctx.beginPath(); ctx.arc(P.head.x, P.head.y, Math.max(6, sc * 0.95), 0, Math.PI * 2); ctx.fill();
+
+      // Dumbbells / Goblet weights
+      if (prop === 'dumbbells' || prop === 'goblet') {
+        [P.lWr, P.rWr].forEach(wr => {
+          ctx.fillStyle = '#D2F855';
+          ctx.beginPath(); ctx.arc(wr.x, wr.y, Math.max(4, sc * 0.52), 0, Math.PI * 2); ctx.fill();
+        });
+      }
+      ctx.restore();
+    }
+
+    function get3DPosterDataUrl(exId, phase01 = 0.5) {
+      const k = `${exId}_${phase01}`;
+      if (poster3DCache[k]) return poster3DCache[k];
+      try {
+        const cv = document.createElement('canvas');
+        cv.width = 480; cv.height = 300;
+        render3DExerciseFrame(cv.getContext('2d'), exId, phase01, 32, 480, 300);
+        const url = cv.toDataURL('image/png');
+        poster3DCache[k] = url;
+        return url;
+      } catch { return ''; }
+    }
+
+    // Multi-step fallback: Primary CDN -> JSDelivr -> Similar Exercise -> Offline 3D Anatomical Render
+    function handleGymImgFallback(img, exId, frame = 0) {
+      const step = parseInt(img.dataset.fb || '0', 10);
+      const u = getExUrls(exId);
+      if (step === 0) { img.dataset.fb = '1'; img.src = frame === 0 ? u.sFb : u.eFb; }
+      else if (step === 1) { img.dataset.fb = '2'; img.src = frame === 0 ? u.simS : u.simE; }
+      else { img.onerror = null; img.src = get3DPosterDataUrl(exId, frame === 0 ? 0.12 : 0.52); }
+    }
+
+    async function syncExerciseCatalog() {
+      const endpoints = [
+        'https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/dist/exercises.json',
+        'https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@v1.0.0/dist/exercises.json'
+      ];
+      let data = null;
+      for (const u of endpoints) {
+        try { const r = await fetch(u); if (r.ok) { data = await r.json(); break; } } catch {}
+      }
+      if (!Array.isArray(data)) return;
+      const map = {};
+      for (const [k, ex] of Object.entries(EXERCISES)) {
+        let m = data.find(i => i.id === ex.dbId) || data.find(i => i.name.toLowerCase().includes(ex.q));
+        if (!m && ex.fq) m = data.find(i => i.name.toLowerCase().includes(ex.fq));
+        if (m && m.images && m.images.length >= 2) {
+          map[k] = { s: `${RAW_CDN}${m.images[0]}`, e: `${RAW_CDN}${m.images[1]}`, sFb: `${JS_CDN}${m.images[0]}`, eFb: `${JS_CDN}${m.images[1]}` };
+        }
+      }
+      if (Object.keys(map).length) {
+        resolvedUrls = { ...resolvedUrls, ...map };
+        try { localStorage.setItem(EX_URL_KEY, JSON.stringify(resolvedUrls)); } catch {}
+        renderHome(); renderTrain(); renderTimers();
+      }
+    }
+
+    function renderLoopThumb(key, h = 'h-32') {
+      const u = getExUrls(key);
+      const offlineUncached = !navigator.onLine && !gymBlobsCache[`${key}_s`];
+      const sSrc = offlineUncached ? get3DPosterDataUrl(key, 0.12) : u.s;
+      const eSrc = offlineUncached ? get3DPosterDataUrl(key, 0.52) : u.e;
+      return `
+        <div class="loop-card relative w-full ${h} rounded-2xl overflow-hidden bg-black select-none">
+          <img src="${sSrc}" onerror="handleGymImgFallback(this,'${key}',0)" class="absolute inset-0 w-full h-full object-cover" alt="Start" loading="lazy" />
+          <img src="${eSrc}" onerror="handleGymImgFallback(this,'${key}',1)" class="absolute inset-0 w-full h-full object-cover loop-peak" alt="Peak" loading="lazy" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+          <span class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-black/75 text-[#D2F855] flex items-center gap-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#D2F855]"></span>3s LOOP
+          </span>
+          <div class="absolute bottom-0 inset-x-0 h-1 bg-white/20"><div class="w-full h-full bg-[#D2F855] loop-scrub"></div></div>
+        </div>
+      `;
+    }
+
+    // Pause off-screen 3s loop animations to keep scrolling 60/120fps
+    let loopObserver = null;
+    function observeLoopCards() {
+      if (typeof IntersectionObserver === 'undefined') return;
+      if (!loopObserver) {
+        loopObserver = new IntersectionObserver(entries => {
+          entries.forEach(e => e.target.classList.toggle('loop-paused', !e.isIntersecting));
+        }, { rootMargin: '80px 0px' });
+      }
+      document.querySelectorAll('.loop-card').forEach(el => loopObserver.observe(el));
+    }
+
+    // =========================================================================
+    // 3. DIET, GROCERY & CHECKLIST DATA
+    // =========================================================================
+    const CHECKLIST = [
+      'Hit ~2,300 kcal & 125g protein',
+      'Complete scheduled gym / recovery',
+      'Hit daily steps target (6k–10k)',
+      'Keep sodium < 2,000 mg (no pickles/chips)',
+      'Log resting blood pressure',
+      'Stay within ~₹70 food plan',
+      'Sleep 7.5–8 hours'
+    ];
+
+    const DIET_ROT = {
+      Mon: { b: '3 Boiled Eggs + 2 Chapatis', l: '100g Rice + 75g Toor Dal + 150g Veg', d: '80g Soya Curry + 3 Chapatis + 150g Veg' },
+      Tue: { b: '3-Egg Bhurji + 2 Chapatis', l: '100g Rice + 75g Moong Dal + 150g Veg', d: '80g Soya Bhurji + 3 Chapatis + 150g Veg' },
+      Wed: { b: '3-Egg Veg Omelette + 2 Chapatis', l: '100g Rice + 75g Masoor Dal + 150g Veg', d: '80g Soya Masala + 3 Chapatis + 150g Veg' },
+      Thu: { b: '3 Boiled Eggs + 2 Chapatis', l: 'Dal Khichdi (100g Rice + 75g Dal) + Veg', d: '80g Soya Veg Curry + 3 Chapatis' },
+      Fri: { b: '3-Egg Bhurji + 2 Chapatis', l: '100g Rice + 75g Mixed Dal + 150g Veg', d: '80g Soya Pepper Fry + 3 Chapatis + Veg' },
+      Sat: { b: '3-Egg Omelette + 2 Chapatis', l: '100g Rice + 75g Chana Dal + 150g Veg', d: '80g Soya Curry + 3 Chapatis + 150g Veg' },
+      Sun: { b: '3 Boiled Eggs + 2 Chapatis', l: '100g Rice + 75g Sambar Dal + 150g Veg', d: '80g Soya Bhurji + 3 Chapatis + 150g Veg' }
+    };
+
+    const MEALS = [
+      { id: 'm1', time: '5:45 AM', slot: 'Pre-Workout', name: '1 Banana + Water', cal: 105, pro: 1, fat: 0, cost: 5 },
+      { id: 'm2', time: '7:30 AM', slot: 'Breakfast', rot: 'b', cal: 430, pro: 25, fat: 18, cost: 22 },
+      { id: 'm3', time: '10:30 AM', slot: 'Snack', name: '50g Unsalted Roasted Chana', cal: 185, pro: 10, fat: 3, cost: 5 },
+      { id: 'm4', time: '1:00 PM', slot: 'Lunch', rot: 'l', cal: 670, pro: 28, fat: 4, cost: 16 },
+      { id: 'm5', time: '4:30 PM', slot: 'Snack', name: '25g Unsalted Peanuts', cal: 145, pro: 6, fat: 12, cost: 3 },
+      { id: 'm6', time: '8:00 PM', slot: 'Dinner', rot: 'd', cal: 640, pro: 56, fat: 10, cost: 15 },
+      { id: 'm7', time: 'All Day', slot: 'Cooking Oil', name: '15g Cooking Oil Allowance', cal: 135, pro: 0, fat: 15, cost: 4 }
+    ];
+
+    const GROCERY = [
+      { id: 'g1', name: 'Eggs', qty: '90 pcs', cost: 540 },
+      { id: 'g2', name: 'Soya Chunks', qty: '2.4 kg', cost: 300 },
+      { id: 'g3', name: 'Dal (Mixed)', qty: '2.25 kg', cost: 270 },
+      { id: 'g4', name: 'Seasonal Veg', qty: '9 kg', cost: 225 },
+      { id: 'g5', name: 'Wheat Atta', qty: '4.5 kg', cost: 180 },
+      { id: 'g6', name: 'Roasted Chana', qty: '1.5 kg', cost: 150 },
+      { id: 'g7', name: 'Bananas', qty: '30 pcs', cost: 150 },
+      { id: 'g8', name: 'Rice', qty: '3 kg', cost: 135 },
+      { id: 'g9', name: 'Peanuts', qty: '750 g', cost: 90 },
+      { id: 'g10', name: 'Oil & Spices', qty: 'Monthly', cost: 60 }
+    ];
+
+    const CARDIO_LIST = [
+      { id: 'flat', ex: 'treadmill', name: 'Flat Treadmill Walk', dur: '20–30m', tag: 'Primary', kcalMin: 5.5, stepMin: 105 },
+      { id: 'out', ex: 'treadmill', name: 'Outdoor Brisk Walk', dur: '25–40m', tag: 'Primary', kcalMin: 5.8, stepMin: 110 },
+      { id: 'cyc', ex: 'bike', name: 'Stationary Cycling', dur: '15–25m', tag: 'Alt', kcalMin: 6.5, stepMin: 0 },
+      { id: 'ell', ex: 'bike', name: 'Elliptical Trainer', dur: '15–20m', tag: 'Optional', kcalMin: 7.0, stepMin: 95 },
+      { id: 'inc', ex: 'treadmill', name: 'Incline Walk (Cleared)', dur: '10–20m', tag: 'BP-Cleared', gated: true, kcalMin: 7.5, stepMin: 100 }
+    ];
+
+    // =========================================================================
+    // 4. THEME, LAYOUT & NAVIGATION (WITH OFFLINE ICON GUARD)
+    // =========================================================================
+    function safeCreateIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      } else {
+        // Minimal inline SVG fallback if Lucide CDN is unreachable offline
+        document.querySelectorAll('i[data-lucide]').forEach(el => {
+          if (el.innerHTML.trim()) return;
+          el.innerHTML = '<svg viewBox="0 0 24 24" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/></svg>';
+        });
+      }
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const ic = document.getElementById('theme-icon');
+      if (ic) ic.setAttribute('data-lucide', state.theme === 'dark' ? 'sun' : 'moon');
+      safeCreateIcons();
+    }
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState(); applyTheme();
+      if (document.getElementById('tab-stats').classList.contains('active')) renderRoadmapChart();
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + tab)?.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const active = b.dataset.tab === tab;
+        b.style.backgroundColor = active ? '#D2F855' : 'transparent';
+        b.style.color = active ? '#000000' : 'var(--text-secondary)';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tab === 'stats') { renderCapsuleChart(); renderRoadmapChart(); renderPhotoJournal(); }
+      safeCreateIcons();
+    }
+
+    function scrollToEl(id) { setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 150); }
+    function showToast(msg, color = '#D2F855') {
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-full text-xs font-extrabold shadow-2xl text-center border border-white/10 bg-black text-white';
+      el.innerHTML = `<span style="color:${color}">●</span> ${msg}`;
+      document.getElementById('toast-container').appendChild(el);
+      setTimeout(() => el.remove(), 2600);
+    }
+
+    // =========================================================================
+    // 5. HOME BENTO RENDERING
+    // =========================================================================
+    function renderHome() {
+      const hr = new Date().getHours();
+      document.getElementById('header-greeting').textContent = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+
+      const bpPill = document.getElementById('header-bp-pill');
+      if (state.profile.medicallyCleared) {
+        bpPill.textContent = 'BP Cleared';
+        bpPill.className = 'px-2.5 py-1.5 rounded-full text-[10px] font-extrabold border bg-[#34D399]/15 text-[#34D399] border-[#34D399]/30';
+      } else {
+        bpPill.textContent = 'BP Pending';
+        bpPill.className = 'px-2.5 py-1.5 rounded-full text-[10px] font-extrabold border bg-[#FF6B4A]/15 text-[#FF6B4A] border-[#FF6B4A]/30';
+      }
+
+      const days = ['Sat 19', 'Sun 20', 'Mon 21', 'Tue 22', 'Wed 23', 'Thu 24', 'Fri 25'];
+      document.getElementById('home-weekday-strip').innerHTML = days.map((d, i) => `
+        <div class="py-2 rounded-2xl text-center border ${i === 0 ? 'bg-[#D2F855] text-black border-transparent font-extrabold' : 'bento-sub font-bold'}" style="${i === 0 ? '' : 'color: var(--text-secondary);'}">
+          <p class="text-[9px] uppercase">${d.split(' ')[0]}</p>
+          <p class="text-xs tabular-nums mt-0.5">${d.split(' ')[1]}</p>
+        </div>
+      `).join('');
+
+      if (!state.checklists[TODAY]) state.checklists[TODAY] = CHECKLIST.map(() => false);
+      const checks = state.checklists[TODAY];
+      const doneCount = checks.filter(Boolean).length;
+      const dailyPct = Math.round((doneCount / CHECKLIST.length) * 100);
+      document.getElementById('hero-score-pct').textContent = `${dailyPct}%`;
+      document.getElementById('hero-score-ring').style.strokeDashoffset = 251.3 * (1 - dailyPct / 100);
+
+      const cur = Number(state.profile.currentWeight);
+      const lost = Math.max(0, state.profile.startWeight - cur);
+      const wlPct = Math.min(100, Math.max(0, Math.round((lost / 9.0) * 100)));
+      document.getElementById('hero-weight-val').textContent = cur.toFixed(1);
+      document.getElementById('hero-wl-pct').textContent = `${wlPct}% to 92 kg`;
+      document.getElementById('hero-wl-bar').style.width = `${Math.max(4, wlPct)}%`;
+
+      const streak = Object.values(state.activeDays).filter(Boolean).length;
+      document.getElementById('hero-streak-badge').textContent = `🔥 ${streak}d active`;
+
+      const steps = state.stepsByDay[TODAY] || 6200;
+      document.getElementById('spark-steps-badge').textContent = steps.toLocaleString();
+      document.getElementById('spark-steps-val').textContent = steps.toLocaleString();
+
+      if (!state.dietLogs[TODAY]) state.dietLogs[TODAY] = {};
+      let pro = 0;
+      MEALS.forEach(m => { if (state.dietLogs[TODAY][m.id]) pro += m.pro; });
+      document.getElementById('spark-pro-badge').textContent = `${pro}g`;
+      document.getElementById('spark-pro-val').textContent = `${pro} g`;
+
+      const vol = computeWeeklyVolume();
+      document.getElementById('spark-delt-badge').textContent = `${vol.side}/14`;
+      document.getElementById('spark-delt-val').textContent = `${vol.side} sets`;
+
+      let calHtml = '';
+      for (let d = 1; d <= 31; d++) {
+        const iso = `2026-12-${String(d).padStart(2, '0')}`;
+        const active = !!state.activeDays[iso];
+        const isToday = d === 19;
+        calHtml += `
+          <button onclick="toggleActiveDay('${iso}')"
+            class="aspect-square w-full max-w-[36px] mx-auto rounded-full text-[11px] font-extrabold tabular-nums flex flex-col items-center justify-center transition active:scale-90 ${isToday ? 'bg-[#D2F855] text-black' : active ? 'bg-black/45 text-white' : 'bg-black/20 text-white/75'}">
+            <span>${d}</span>
+            ${active && !isToday ? '<span class="w-1 h-1 rounded-full bg-white mt-0.5"></span>' : ''}
+          </button>
+        `;
+      }
+      document.getElementById('active-days-calendar').innerHTML = calHtml;
+
+      const spot = ['db_lateral_raise', 'cable_lat_raise', 'lat_pulldown', 'incline_db_press'];
+      document.getElementById('home-spotlight-strip').innerHTML = spot.map(id => {
+        const e = EXERCISES[id];
+        return `
+          <div onclick="openExSheet('${id}')" class="w-44 shrink-0 bento-sub p-2 cursor-pointer active:scale-[0.98] transition">
+            ${renderLoopThumb(id, 'h-24')}
+            <p class="text-[9px] font-extrabold uppercase text-[#5B73F8] mt-2">${e.muscle}</p>
+            <p class="text-xs font-extrabold truncate">${e.name}</p>
+            <p class="text-[10px]" style="color: var(--text-secondary);">${e.sets} × ${e.reps}</p>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('home-checklist-pill').textContent = `${doneCount}/${CHECKLIST.length}`;
+      document.getElementById('home-checklist-rows').innerHTML = CHECKLIST.map((t, i) => `
+        <label class="bento-sub px-3 py-2.5 flex items-center gap-2.5 cursor-pointer">
+          <input type="checkbox" ${checks[i] ? 'checked' : ''} onchange="toggleCheck(${i})" class="w-4 h-4 accent-[#D2F855] rounded" />
+          <span class="text-xs font-semibold ${checks[i] ? 'line-through opacity-50' : ''}">${t}</span>
+        </label>
+      `).join('');
+      observeLoopCards();
+    }
+
+    function adjustWeight(delta) {
+      const next = Math.max(50, Math.min(200, +(Number(state.profile.currentWeight) + delta).toFixed(1)));
+      state.profile.currentWeight = next;
+      const last = state.weightHistory[state.weightHistory.length - 1];
+      if (last && last.date === TODAY) last.weight = next;
+      else state.weightHistory.push({ date: TODAY, weight: next, waist: null });
+      saveState(); renderHome();
+    }
+    function toggleActiveDay(iso) { state.activeDays[iso] = !state.activeDays[iso]; saveState(); renderHome(); }
+    function toggleCheck(i) { state.checklists[TODAY][i] = !state.checklists[TODAY][i]; saveState(); renderHome(); }
+    function openStepLogSheet() {
+      document.getElementById('steps-input').value = state.stepsByDay[TODAY] || 6200;
+      document.getElementById('steps-sheet').classList.remove('hidden');
+    }
+    function saveSteps() {
+      const v = parseInt(document.getElementById('steps-input').value, 10) || 0;
+      state.stepsByDay[TODAY] = Math.max(0, v);
+      saveState(); document.getElementById('steps-sheet').classList.add('hidden'); renderHome();
+      showToast(`Logged ${v.toLocaleString()} steps!`);
+    }
+
+    // =========================================================================
+    // 6. TRAIN TAB & 3-SECOND REAL-GYM / 3D MODAL PLAYER
+    // =========================================================================
+    function computeWeeklyVolume() {
+      const vol = { side: 0, rear: 0, lats: 0, chest: 0, total: 0 };
+      Object.values(state.workoutLogs || {}).forEach(dayObj => {
+        Object.entries(dayObj || {}).forEach(([exId, sets]) => {
+          const done = (sets || []).filter(s => s.done).length;
+          vol.total += done;
+          const g = EXERCISES[exId]?.group;
+          if (g && vol[g] !== undefined) vol[g] += done;
+        });
+      });
+      return vol;
+    }
+
+    function toggleRampMode(v) { state.settings.rampMode = v; saveState(); renderTrain(); }
+    function selectTrainDay(d) { state.selectedTrainDay = d; saveState(); renderTrain(); }
+
+    function renderTrain() {
+      document.getElementById('train-ramp-toggle').checked = state.settings.rampMode;
+      document.getElementById('train-clearance-toggle').checked = state.profile.medicallyCleared;
+      document.getElementById('train-bp-title').textContent = state.profile.medicallyCleared ? 'BP Cleared — Logging Unlocked' : 'BP Clearance Pending (Tap to Unlock)';
+
+      const vol = computeWeeklyVolume();
+      document.getElementById('vol-side').textContent = `${vol.side}/14`;
+      document.getElementById('vol-rear').textContent = `${vol.rear}/8`;
+      document.getElementById('vol-lats').textContent = `${vol.lats}/12`;
+      document.getElementById('vol-chest').textContent = `${vol.chest}/10`;
+
+      const tabs = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun', 'ALL'];
+      document.getElementById('train-day-pills').innerHTML = tabs.map(t => `
+        <button onclick="selectTrainDay('${t}')" class="px-3.5 py-2 rounded-2xl text-xs font-extrabold shrink-0 transition ${state.selectedTrainDay === t ? 'bg-[#D2F855] text-black' : 'bento-sub'}">
+          ${t === 'ALL' ? 'All 22' : t}
+        </button>
+      `).join('');
+
+      const isAll = state.selectedTrainDay === 'ALL';
+      document.getElementById('train-search-wrap').classList.toggle('hidden', !isAll);
+
+      let ids = [];
+      if (isAll) {
+        const q = (document.getElementById('train-search-input')?.value || '').toLowerCase().trim();
+        ids = Object.keys(EXERCISES).filter(k => !q || EXERCISES[k].name.toLowerCase().includes(q) || EXERCISES[k].muscle.toLowerCase().includes(q));
+        document.getElementById('train-day-title').textContent = `All ${ids.length} Exercises`;
+        document.getElementById('train-day-focus').textContent = 'Real gym + 100% offline 3D motion guides';
+      } else {
+        const d = SPLIT[state.selectedTrainDay];
+        ids = d.ids;
+        document.getElementById('train-day-title').textContent = d.title;
+        document.getElementById('train-day-focus').textContent = d.focus;
+      }
+
+      if (!state.workoutLogs[TODAY]) state.workoutLogs[TODAY] = {};
+      let tot = 0, dn = 0;
+
+      document.getElementById('train-cards-grid').innerHTML = ids.map(id => {
+        const ex = EXERCISES[id];
+        const nSets = ex.recovery ? 1 : (state.settings.rampMode ? Math.min(2, ex.sets) : ex.sets);
+        if (!state.workoutLogs[TODAY][id]) state.workoutLogs[TODAY][id] = Array.from({ length: nSets }, () => ({ w: '', r: ex.reps, done: false }));
+        const logs = state.workoutLogs[TODAY][id];
+        while (logs.length < nSets) logs.push({ w: '', r: ex.reps, done: false });
+        const active = logs.slice(0, nSets);
+        tot += active.length; dn += active.filter(s => s.done).length;
+        const locked = !ex.recovery && !state.profile.medicallyCleared;
+
+        return `
+          <div class="bento p-3.5 space-y-3">
+            <div onclick="openExSheet('${id}')" class="cursor-pointer space-y-2">
+              ${renderLoopThumb(id, 'h-40')}
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase text-[#5B73F8]">${ex.muscle}</span>
+                  <h4 class="text-sm font-extrabold">${ex.name}</h4>
+                  <p class="text-[11px]" style="color: var(--text-secondary);">${nSets} sets × ${ex.reps}${ex.rest ? ` • Rest ${ex.rest}s` : ''}</p>
+                </div>
+                <span class="text-[10px] font-extrabold px-2 py-1 rounded-xl bento-sub">Guide →</span>
+              </div>
+            </div>
+
+            <div class="space-y-1.5 pt-2 border-t ${locked ? 'opacity-45 pointer-events-none' : ''}" style="border-color: var(--border-hairline);">
+              ${active.map((s, i) => `
+                <div class="flex items-center gap-2 text-xs">
+                  <span class="w-10 text-[11px] font-bold" style="color: var(--text-secondary);">S${i + 1}</span>
+                  ${!ex.recovery ? `<input type="number" placeholder="kg" value="${s.w}" onchange="setLogVal('${id}',${i},'w',this.value)" class="w-14 bento-sub py-1.5 text-center font-bold tabular-nums" style="color:var(--text-primary);" />` : ''}
+                  <input type="text" placeholder="Reps" value="${s.r}" onchange="setLogVal('${id}',${i},'r',this.value)" class="w-14 bento-sub py-1.5 text-center font-bold tabular-nums" style="color:var(--text-primary);" />
+                  <button onclick="toggleSet('${id}',${i},${ex.rest || 60})" class="ml-auto px-3 py-1.5 rounded-xl text-[11px] font-extrabold transition active:scale-95 ${s.done ? 'bg-[#D2F855] text-black' : 'bento-sub'}">
+                    ${s.done ? '✓ Done' : 'Check'}
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('train-day-pct').textContent = `${tot ? Math.round((dn / tot) * 100) : 0}%`;
+      observeLoopCards();
+    }
+
+    function setLogVal(id, i, f, v) { state.workoutLogs[TODAY][id][i][f] = v; saveState(); }
+    function toggleSet(id, i, restSec) {
+      const was = state.workoutLogs[TODAY][id][i].done;
+      state.workoutLogs[TODAY][id][i].done = !was;
+      state.activeDays[TODAY] = true;
+      saveState(); renderTrain(); renderHome();
+      if (!was && state.settings.autoRest && restSec > 0) {
+        setTimerMode('rest');
+        setRestPreset(restSec);
+        startRestTimer();
+        showToast(`Set done! ${restSec}s rest running in Dynamic Island.`);
+      }
+    }
+
+    // ---- EXERCISE BOTTOM SHEET (3s GYM | 3D CLIP | START/END | CUSTOM/AI) ----
+    let sheetExId = null, sheetMode = 'gym', sheetRaf = null, sheetPaused = false, sheetSpeed = 1.0, sheetAiStyle = '3d';
+    let orbitDeg = 32, dragging3D = false, dragStartX = 0;
+
+    function openExSheet(id) {
+      const ex = EXERCISES[id]; if (!ex) return;
+      sheetExId = id; sheetPaused = false; sheetSpeed = 1.0; orbitDeg = 32;
+      document.getElementById('sheet-ex-muscle').textContent = ex.muscle;
+      document.getElementById('sheet-ex-name').textContent = ex.name;
+      document.getElementById('sheet-ex-tech').textContent = ex.tech;
+      document.getElementById('sheet-ex-breath').textContent = ex.breath;
+      document.getElementById('sheet-ex-mistake').textContent = ex.mistake;
+      document.getElementById('ex-sheet').classList.remove('hidden');
+      // Default to 3s Gym when online or cached, otherwise seamless 3D Clip offline
+      const defaultMode = (navigator.onLine || gymBlobsCache[`${id}_s`]) ? 'gym' : '3d';
+      setExSheetMode(defaultMode);
+    }
+    function closeExSheet() { cancelAnimationFrame(sheetRaf); document.getElementById('ex-sheet').classList.add('hidden'); sheetExId = null; }
+
+    function setExSheetMode(m) {
+      sheetMode = m; cancelAnimationFrame(sheetRaf);
+      ['gym', '3d', 'frames', 'custom'].forEach(k => {
+        const b = document.getElementById('exm-' + k);
+        if (!b) return;
+        b.style.backgroundColor = k === m ? '#D2F855' : 'transparent';
+        b.style.color = k === m ? '#000000' : 'var(--text-secondary)';
+      });
+      const ex = EXERCISES[sheetExId], u = getExUrls(sheetExId), st = document.getElementById('sheet-stage');
+
+      if (m === 'gym') {
+        if (!navigator.onLine && !gymBlobsCache[`${ex.id}_s`]) {
+          setExSheetMode('3d');
+          showToast('Offline & uncached — playing built-in 3D Clip!', '#D2F855');
+          return;
+        }
+        st.innerHTML = `
+          <div class="relative w-full h-64 bg-black overflow-hidden select-none">
+            <img id="p-start" src="${u.s}" onerror="handleGymImgFallback(this,'${ex.id}',0)" class="absolute inset-0 w-full h-full object-contain" />
+            <img id="p-peak" src="${u.e}" onerror="handleGymImgFallback(this,'${ex.id}',1)" class="absolute inset-0 w-full h-full object-contain" style="opacity:0;" />
+            <span id="p-pill" class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-[#5B73F8] text-white">START • INHALE ↓</span>
+            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-black/75 text-[#D2F855]">${gymBlobsCache[`${ex.id}_s`] ? 'OFFLINE VAULT' : 'REAL GYM'}</span>
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 to-transparent p-3 space-y-2">
+              <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden"><div id="p-bar" class="h-full bg-[#D2F855]" style="width:0%;"></div></div>
+              <div class="flex items-center justify-between text-white text-[11px] font-bold">
+                <div class="flex gap-1.5">
+                  <button onclick="sheetPaused=!sheetPaused; this.textContent=sheetPaused?'▶ Play':'⏸ Pause'" class="px-2.5 py-1 rounded-lg bg-white/15">⏸ Pause</button>
+                  <button onclick="sheetSpeed=sheetSpeed===1?0.5:1; this.textContent=sheetSpeed===0.5?'0.5x':'1.0x'" class="px-2.5 py-1 rounded-lg bg-white/15">1.0x</button>
+                </div>
+                <span id="p-time" class="tabular-nums">0.0s / 3.0s</span>
+              </div>
+            </div>
+          </div>
+        `;
+        runSheetGymLoop();
+      } else if (m === '3d') {
+        st.innerHTML = `
+          <div class="relative w-full h-64 bg-[#090A0F] overflow-hidden select-none touch-none">
+            <canvas id="sheet-3d-canvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+            <span id="p-pill" class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-[#5B73F8] text-white pointer-events-none">START • INHALE ↓</span>
+            <div class="absolute top-2.5 right-2.5 flex gap-1">
+              <button onclick="orbitDeg=32" class="px-2 py-1 rounded-lg text-[9px] font-extrabold bg-black/70 text-white">3/4</button>
+              <button onclick="orbitDeg=0" class="px-2 py-1 rounded-lg text-[9px] font-extrabold bg-black/70 text-white">Front</button>
+              <button onclick="orbitDeg=90" class="px-2 py-1 rounded-lg text-[9px] font-extrabold bg-black/70 text-white">Side</button>
+              <button onclick="orbitDeg=180" class="px-2 py-1 rounded-lg text-[9px] font-extrabold bg-black/70 text-white">Back</button>
+            </div>
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 to-transparent p-3 space-y-2">
+              <div class="w-full h-1.5 bg-white/20 rounded-full overflow-hidden"><div id="p-bar" class="h-full bg-[#D2F855]" style="width:0%;"></div></div>
+              <div class="flex items-center justify-between text-white text-[10px] font-bold gap-1">
+                <div class="flex gap-1.5">
+                  <button onclick="sheetPaused=!sheetPaused; this.textContent=sheetPaused?'▶ Play':'⏸ Pause'" class="px-2 py-1 rounded-lg bg-white/15">⏸ Pause</button>
+                  <button onclick="sheetSpeed=sheetSpeed===1?0.5:1; this.textContent=sheetSpeed===0.5?'0.5x':'1.0x'" class="px-2 py-1 rounded-lg bg-white/15">1.0x</button>
+                  <button id="rec-3s-btn" onclick="export3sWebmClip('${ex.id}')" class="px-2 py-1 rounded-lg bg-[#D2F855] text-black font-extrabold">⬇ Save 3s .webm</button>
+                </div>
+                <span id="p-time" class="tabular-nums">0.0s / 3.0s</span>
+              </div>
+            </div>
+          </div>
+        `;
+        bind3DOrbit(document.getElementById('sheet-3d-canvas'));
+        runSheet3DLoop();
+      } else if (m === 'frames') {
+        const offlineUncached = !navigator.onLine && !gymBlobsCache[`${ex.id}_s`];
+        const sImg = offlineUncached ? get3DPosterDataUrl(ex.id, 0.12) : u.s;
+        const eImg = offlineUncached ? get3DPosterDataUrl(ex.id, 0.52) : u.e;
+        st.innerHTML = `
+          <div class="grid grid-cols-2 gap-2 p-2 bg-black">
+            <div><img src="${sImg}" onerror="handleGymImgFallback(this,'${ex.id}',0)" class="w-full h-44 object-cover rounded-xl" /><p class="text-center text-[10px] font-extrabold text-white mt-1">1. START</p></div>
+            <div><img src="${eImg}" onerror="handleGymImgFallback(this,'${ex.id}',1)" class="w-full h-44 object-cover rounded-xl" /><p class="text-center text-[10px] font-extrabold text-[#D2F855] mt-1">2. PEAK</p></div>
+          </div>
+        `;
+      } else {
+        const custom = customClipsCache[ex.id];
+        const cachedAI = aiCache[`ai_${sheetAiStyle}_${ex.id}`];
+        const yt = `https://www.youtube.com/results?search_query=${encodeURIComponent(ex.name + ' proper form shorts')}`;
+        let previewHtml = `<p class="text-xs text-slate-400 px-4">Upload your own 3s .mp4/.webm clip or photo (saved offline), or generate an AI visual.</p>`;
+        if (custom) {
+          previewHtml = custom.mime.startsWith('video')
+            ? `<video src="${custom.dataUrl}" autoplay loop muted playsinline class="w-full h-full object-contain"></video>`
+            : `<img src="${custom.dataUrl}" class="w-full h-full object-contain" />`;
+        } else if (cachedAI) {
+          previewHtml = `<img src="${cachedAI}" class="w-full h-full object-contain" />`;
+        }
+        st.innerHTML = `
+          <div class="p-3.5 text-center space-y-2.5" style="background: var(--bg-card-2);">
+            <div class="w-full h-48 rounded-2xl overflow-hidden bg-black flex items-center justify-center">${previewHtml}</div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="py-2.5 rounded-xl text-[11px] font-extrabold bg-[#D2F855] text-black cursor-pointer">
+                📤 Upload Clip / Photo
+                <input type="file" accept="video/*,image/*" onchange="uploadCustomClip(event,'${ex.id}')" class="hidden" />
+              </label>
+              <button id="ai-btn" onclick="genAIVisual('${ex.id}')" class="py-2.5 rounded-xl text-[11px] font-extrabold bg-[#5B73F8] text-white">✨ 3D Muscle AI</button>
+            </div>
+            <a href="${yt}" target="_blank" rel="noopener noreferrer" class="block w-full py-2 rounded-xl text-[11px] font-extrabold bg-red-600/90 text-white">▶ Watch ${ex.name} Shorts</a>
+          </div>
+        `;
+      }
+    }
+
+    function bind3DOrbit(cv) {
+      if (!cv) return;
+      const start = x => { dragging3D = true; dragStartX = x; };
+      const move = x => { if (!dragging3D) return; orbitDeg += (x - dragStartX) * 0.7; dragStartX = x; };
+      const end = () => { dragging3D = false; };
+      cv.addEventListener('mousedown', e => start(e.clientX));
+      window.addEventListener('mousemove', e => move(e.clientX));
+      window.addEventListener('mouseup', end);
+      cv.addEventListener('touchstart', e => start(e.touches[0].clientX), { passive: true });
+      cv.addEventListener('touchmove', e => move(e.touches[0].clientX), { passive: true });
+      cv.addEventListener('touchend', end);
+    }
+
+    function runSheetGymLoop() {
+      let el = 0, last = performance.now();
+      function tick(now) {
+        if (sheetMode !== 'gym' || !sheetExId) return;
+        if (!sheetPaused) el = (el + (now - last) * sheetSpeed) % 3000;
+        last = now;
+        const s = el / 1000;
+        const pk = document.getElementById('p-peak'), pill = document.getElementById('p-pill'), bar = document.getElementById('p-bar'), tm = document.getElementById('p-time');
+        if (pk && pill && bar && tm) {
+          let op = 0;
+          if (s < 1.1) { op = 0; pill.textContent = 'START • INHALE ↓'; pill.style.background = '#5B73F8'; pill.style.color = '#FFF'; }
+          else if (s < 1.5) op = (s - 1.1) / 0.4;
+          else if (s < 2.6) { op = 1; pill.textContent = 'PEAK • EXHALE ↑'; pill.style.background = '#D2F855'; pill.style.color = '#000'; }
+          else op = 1 - (s - 2.6) / 0.4;
+          pk.style.opacity = op.toFixed(2);
+          pk.style.transform = `scale(${(1 + op * 0.04).toFixed(3)})`;
+          bar.style.width = `${(s / 3) * 100}%`;
+          tm.textContent = `${s.toFixed(1)}s / 3.0s`;
+        }
+        sheetRaf = requestAnimationFrame(tick);
+      }
+      sheetRaf = requestAnimationFrame(tick);
+    }
+
+    function runSheet3DLoop() {
+      let el = 0, last = performance.now();
+      function tick(now) {
+        if (sheetMode !== '3d' || !sheetExId) return;
+        if (!sheetPaused) el = (el + (now - last) * sheetSpeed) % 3000;
+        last = now;
+        const s = el / 1000, phase = s / 3.0;
+        const cv = document.getElementById('sheet-3d-canvas');
+        if (cv) {
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          const w = cv.clientWidth || 360, h = cv.clientHeight || 256;
+          if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
+            cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+          }
+          const ctx = cv.getContext('2d');
+          ctx.save(); ctx.scale(dpr, dpr);
+          render3DExerciseFrame(ctx, sheetExId, phase, orbitDeg, w, h);
+          ctx.restore();
+        }
+        const pill = document.getElementById('p-pill'), bar = document.getElementById('p-bar'), tm = document.getElementById('p-time');
+        if (pill && bar && tm) {
+          if (s < 1.5) { pill.textContent = 'START • INHALE ↓'; pill.style.background = '#5B73F8'; pill.style.color = '#FFF'; }
+          else { pill.textContent = 'PEAK • EXHALE ↑'; pill.style.background = '#D2F855'; pill.style.color = '#000'; }
+          bar.style.width = `${phase * 100}%`;
+          tm.textContent = `${s.toFixed(1)}s / 3.0s`;
+        }
+        sheetRaf = requestAnimationFrame(tick);
+      }
+      sheetRaf = requestAnimationFrame(tick);
+    }
+
+    function export3sWebmClip(exId) {
+      const cv = document.getElementById('sheet-3d-canvas');
+      const btn = document.getElementById('rec-3s-btn');
+      if (!cv || !cv.captureStream || typeof MediaRecorder === 'undefined') {
+        return showToast('WebM recording not supported in this browser.', '#FF6B4A');
+      }
+      try {
+        const stream = cv.captureStream(30);
+        const mimes = ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm'];
+        const mime = mimes.find(m => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(m));
+        const rec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+        const chunks = [];
+        rec.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+        rec.onstop = () => {
+          const blob = new Blob(chunks, { type: mime || 'video/webm' });
+          const u = URL.createObjectURL(blob), a = document.createElement('a');
+          a.href = u; a.download = `AKFit_${exId}_3s.webm`; a.click(); URL.revokeObjectURL(u);
+          if (btn) btn.textContent = '⬇ Save 3s .webm';
+          showToast('Saved 3-second 3D .webm clip!');
+        };
+        if (btn) btn.textContent = '⏺ Recording...';
+        rec.start();
+        setTimeout(() => rec.stop(), 3050);
+      } catch {
+        showToast('Could not record WebM clip on this device.', '#FF6B4A');
+        if (btn) btn.textContent = '⬇ Save 3s .webm';
+      }
+    }
+
+    function uploadCustomClip(e, id) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = async () => { await saveCustomClipDB(id, r.result, f.type || 'image/png'); setExSheetMode('custom'); showToast('Custom clip saved offline!'); };
+      r.readAsDataURL(f);
+    }
+
+    async function genAIVisual(id) {
+      if (!navigator.onLine) return showToast('Connect online to generate AI visual — 3D Clip works offline!', '#FF6B4A');
+      const ex = EXERCISES[id], btn = document.getElementById('ai-btn');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Generating...'; }
+      const prompt = `Hyper-realistic 3D anatomical fitness render of an athletic man performing ${ex.name}, sculpted greyscale muscular body with glowing red-orange highlighted ${ex.muscle}, pure white studio background, no text`;
+      const apiKey = "";
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-image:generateContent?key=${apiKey}`;
+      try {
+        const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseModalities: ['TEXT', 'IMAGE'] } }) });
+        if (!r.ok) throw new Error();
+        const d = await r.json();
+        const b64 = d?.candidates?.[0]?.content?.parts?.find(p => p.inlineData)?.inlineData?.data;
+        if (!b64) throw new Error();
+        await saveMediaDB(`ai_${sheetAiStyle}_${id}`, `data:image/png;base64,${b64}`);
+        showToast('AI Visual saved locally!');
+        setExSheetMode('custom');
+      } catch {
+        if (btn) { btn.disabled = false; btn.textContent = '✨ 3D Muscle AI'; }
+        showToast('AI busy — use built-in 3D Clip or 3s Gym loop.', '#FF6B4A');
+      }
+    }
+
+    function launchRestFromSheet() { closeExSheet(); switchTab('timers'); setTimerMode('rest'); setRestPreset(90); startRestTimer(); }
+
+    // =========================================================================
+    // 7. DIET & GROCERY TAB
+    // =========================================================================
+    function selectDietDay(d) { state.selectedDietDay = d; saveState(); renderDiet(); }
+    function toggleMeal(id) {
+      if (!state.dietLogs[TODAY]) state.dietLogs[TODAY] = {};
+      state.dietLogs[TODAY][id] = !state.dietLogs[TODAY][id];
+      saveState(); renderDiet(); renderHome();
+    }
+    function toggleGrocery(id) { state.groceryChecked[id] = !state.groceryChecked[id]; saveState(); renderDiet(); }
+
+    function renderDiet() {
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      document.getElementById('diet-day-pills').innerHTML = days.map(d => `
+        <button onclick="selectDietDay('${d}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0 ${state.selectedDietDay === d ? 'bg-[#D2F855] text-black' : 'bento-sub'}">${d}</button>
+      `).join('');
+
+      if (!state.dietLogs[TODAY]) state.dietLogs[TODAY] = {};
+      const logs = state.dietLogs[TODAY], rot = DIET_ROT[state.selectedDietDay];
+      let cal = 0, pro = 0, fat = 0, cost = 0;
+
+      document.getElementById('diet-meals-list').innerHTML = MEALS.map(m => {
+        const nm = m.rot ? rot[m.rot] : m.name;
+        const chk = !!logs[m.id];
+        if (chk) { cal += m.cal; pro += m.pro; fat += m.fat; cost += m.cost; }
+        return `
+          <div onclick="toggleMeal('${m.id}')" class="bento p-3.5 flex items-center justify-between gap-3 cursor-pointer active:scale-[0.99] transition ${chk ? 'border-[#D2F855]/50' : ''}">
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-[10px] font-extrabold uppercase text-[#5B73F8]">${m.time} • ${m.slot}</span>
+                <span class="text-[10px] font-extrabold text-[#D2F855] tabular-nums">~₹${m.cost}</span>
+              </div>
+              <p class="text-xs font-extrabold mt-0.5 truncate">${nm}</p>
+              <p class="text-[11px] tabular-nums mt-0.5" style="color: var(--text-secondary);">${m.cal} kcal • <strong style="color:var(--text-primary);">${m.pro}g P</strong> • ${m.fat}g F</p>
+            </div>
+            <div class="w-9 h-9 rounded-2xl flex items-center justify-center text-xs font-extrabold shrink-0 ${chk ? 'bg-[#D2F855] text-black' : 'bento-sub'}">${chk ? '✓' : '+'}</div>
+          </div>
+        `;
+      }).join('');
+
+      const cP = Math.min(100, Math.round((cal / 2310) * 100));
+      const pP = Math.min(100, Math.round((pro / 126) * 100));
+      const fP = Math.min(100, Math.round((fat / 62) * 100));
+      document.getElementById('ring-cal').style.strokeDashoffset = 113.1 * (1 - cP / 100);
+      document.getElementById('ring-pro').style.strokeDashoffset = 113.1 * (1 - pP / 100);
+      document.getElementById('ring-fat').style.strokeDashoffset = 113.1 * (1 - fP / 100);
+      document.getElementById('val-cal-pct').textContent = `${cP}%`;
+      document.getElementById('val-pro-pct').textContent = `${pP}%`;
+      document.getElementById('val-fat-pct').textContent = `${fP}%`;
+      document.getElementById('val-cal-num').textContent = `${cal}/2310`;
+      document.getElementById('val-pro-num').textContent = `${pro}/126g`;
+      document.getElementById('val-fat-num').textContent = `${fat}/62g`;
+      document.getElementById('diet-spend-pill').textContent = `₹${cost} / ~₹70`;
+
+      let bought = 0;
+      document.getElementById('grocery-grid').innerHTML = GROCERY.map(g => {
+        const chk = !!state.groceryChecked[g.id]; if (chk) bought += g.cost;
+        return `
+          <label class="bento-sub p-2.5 flex items-center justify-between cursor-pointer">
+            <div class="flex items-center gap-2">
+              <input type="checkbox" ${chk ? 'checked' : ''} onchange="toggleGrocery('${g.id}')" class="w-4 h-4 accent-[#D2F855]" />
+              <div><p class="text-xs font-bold ${chk ? 'line-through opacity-50' : ''}">${g.name}</p><p class="text-[10px]" style="color:var(--text-secondary);">${g.qty}</p></div>
+            </div>
+            <span class="text-xs font-extrabold tabular-nums">₹${g.cost}</span>
+          </label>
+        `;
+      }).join('');
+      document.getElementById('grocery-tally').textContent = `₹${bought} / ₹2,100`;
+    }
+
+    // =========================================================================
+    // 8. PRECISION CHRONOGRAPH TIMERS + LIVE DYNAMIC ISLAND SYNC
+    // =========================================================================
+    let timerMode = 'rest';
+    let restTotal = 90, restRem = 90, restInt = null, restRun = false;
+    let plankMs = 0, plankInt = null, plankLast = 0, plankRun = false;
+    let cardioId = 'flat', cardioSec = 0, cardioInt = null, cardioRun = false;
+
+    function buildChronoTicks() {
+      const g = document.getElementById('chrono-ticks');
+      if (!g || g.childElementCount > 0) return;
+      let html = '';
+      for (let i = 0; i < 60; i++) {
+        const ang = (i * 6) * Math.PI / 180;
+        const major = i % 5 === 0;
+        const r1 = major ? 106 : 109, r2 = 114;
+        const x1 = 120 + r1 * Math.cos(ang), y1 = 120 + r1 * Math.sin(ang);
+        const x2 = 120 + r2 * Math.cos(ang), y2 = 120 + r2 * Math.sin(ang);
+        html += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(148,163,184,${major ? 0.55 : 0.25})" stroke-width="${major ? 2 : 1}" stroke-linecap="round"/>`;
+      }
+      g.innerHTML = html;
+    }
+
+    function setTimerMode(m) {
+      timerMode = m;
+      ['rest', 'plank', 'cardio'].forEach(k => {
+        const b = document.getElementById('tseg-' + k);
+        if (b) {
+          b.style.backgroundColor = k === m ? '#D2F855' : 'transparent';
+          b.style.color = k === m ? '#000000' : 'var(--text-secondary)';
+        }
+        document.getElementById('controls-' + k)?.classList.toggle('hidden', k !== m);
+      });
+      document.getElementById('plank-history-card')?.classList.toggle('hidden', m !== 'plank');
+      document.getElementById('cardio-extra-wrap')?.classList.toggle('hidden', m !== 'cardio');
+      document.getElementById('plank-bp-gate')?.classList.toggle('hidden', !(m === 'plank' && !state.profile.medicallyCleared));
+      updateChronoDisplay();
+    }
+
+    function updateChronoDisplay() {
+      const arc = document.getElementById('chrono-arc');
+      const dot = document.getElementById('chrono-dot');
+      const tag = document.getElementById('chrono-mode-tag');
+      const out = document.getElementById('chrono-readout');
+      const aura = document.getElementById('chrono-aura');
+      if (!arc || !dot || !tag || !out) return;
+      let frac = 1, color = '#D2F855', text = '01:30';
+
+      if (timerMode === 'rest') {
+        color = '#D2F855'; tag.textContent = 'REST COUNTDOWN'; tag.style.color = color;
+        frac = restRem / Math.max(1, restTotal);
+        text = `${String(Math.floor(restRem / 60)).padStart(2, '0')}:${String(restRem % 60).padStart(2, '0')}`;
+        aura?.classList.toggle('hidden', !restRun);
+      } else if (timerMode === 'plank') {
+        color = '#C792FF'; tag.textContent = 'PLANK STOPWATCH'; tag.style.color = color;
+        const s = plankMs / 1000;
+        frac = (s % 60) / 60;
+        text = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}.${Math.floor((plankMs % 1000) / 100)}`;
+        aura?.classList.toggle('hidden', !plankRun);
+      } else {
+        color = '#5B73F8'; tag.textContent = 'BP-SAFE CARDIO'; tag.style.color = color;
+        frac = (cardioSec % 60) / 60;
+        text = `${String(Math.floor(cardioSec / 60)).padStart(2, '0')}:${String(cardioSec % 60).padStart(2, '0')}`;
+        const c = CARDIO_LIST.find(x => x.id === cardioId) || CARDIO_LIST[0];
+        const meta = document.getElementById('cardio-est-meta');
+        if (meta) meta.textContent = `${Math.round((cardioSec / 60) * c.kcalMin)} kcal • ${Math.round((cardioSec / 60) * c.stepMin)} steps`;
+        aura?.classList.add('hidden');
+      }
+
+      out.textContent = text;
+      arc.setAttribute('stroke', color);
+      arc.style.strokeDashoffset = 578.05 * (1 - frac);
+      const ang = (frac * 360 - 90) * Math.PI / 180;
+      dot.setAttribute('cx', (120 + 92 * Math.cos(ang)).toFixed(1));
+      dot.setAttribute('cy', (120 + 92 * Math.sin(ang)).toFixed(1));
+      dot.setAttribute('fill', color);
+
+      updateDynamicIsland();
+    }
+
+    function updateDynamicIsland() {
+      const isl = document.getElementById('dynamic-island');
+      const ringW = document.getElementById('island-ring-wrap');
+      const ringA = document.getElementById('island-ring-arc');
+      const dot = document.getElementById('island-dot');
+      const lbl = document.getElementById('island-label');
+      const tm = document.getElementById('island-time');
+      const btn = document.getElementById('island-toggle-btn');
+      if (!isl) return;
+
+      const anyActive = restRun || plankRun || cardioRun;
+      if (!anyActive) {
+        isl.className = 'idle flex items-center justify-between gap-2.5 cursor-pointer select-none';
+        ringW.classList.add('hidden'); tm.classList.add('hidden'); btn.classList.add('hidden');
+        dot.classList.remove('hidden');
+        dot.style.backgroundColor = navigator.onLine ? '#D2F855' : '#F59E0B';
+        lbl.textContent = navigator.onLine ? 'AK Fit • Online' : 'AK Fit • Offline Ready';
+        return;
+      }
+
+      isl.className = 'active-timer flex items-center justify-between gap-2.5 cursor-pointer select-none';
+      ringW.classList.remove('hidden'); tm.classList.remove('hidden'); btn.classList.remove('hidden');
+      dot.classList.add('hidden');
+
+      if (restRun) {
+        lbl.textContent = 'Rest Timer';
+        tm.textContent = `${String(Math.floor(restRem / 60)).padStart(2, '0')}:${String(restRem % 60).padStart(2, '0')}`;
+        tm.style.color = '#D2F855'; ringA.setAttribute('stroke', '#D2F855');
+        ringA.style.strokeDashoffset = 56.5 * (1 - restRem / Math.max(1, restTotal));
+      } else if (plankRun) {
+        const s = plankMs / 1000;
+        lbl.textContent = 'Plank Hold';
+        tm.textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+        tm.style.color = '#C792FF'; ringA.setAttribute('stroke', '#C792FF');
+        ringA.style.strokeDashoffset = 56.5 * (1 - (s % 60) / 60);
+      } else {
+        lbl.textContent = 'Cardio';
+        tm.textContent = `${String(Math.floor(cardioSec / 60)).padStart(2, '0')}:${String(cardioSec % 60).padStart(2, '0')}`;
+        tm.style.color = '#5B73F8'; ringA.setAttribute('stroke', '#5B73F8');
+        ringA.style.strokeDashoffset = 56.5 * (1 - (cardioSec % 60) / 60);
+      }
+      btn.textContent = '⏸';
+    }
+
+    function handleIslandClick() { if (restRun || plankRun || cardioRun) switchTab('timers'); }
+    function toggleActiveTimerFromIsland() {
+      if (restRun) toggleRestTimer();
+      else if (plankRun) togglePlankTimer();
+      else if (cardioRun) toggleCardioTimer();
+    }
+
+    function playTone(freq = 880, dur = 0.25) {
+      if (!state.settings.audioChimes) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.frequency.setValueAtTime(freq, ctx.currentTime);
+        g.gain.setValueAtTime(0.12, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        o.connect(g); g.connect(ctx.destination); o.start(); o.stop(ctx.currentTime + dur);
+      } catch {}
+    }
+
+    // Rest Functions
+    function setRestPreset(s) { restTotal = s; restRem = s; clearInterval(restInt); restRun = false; document.getElementById('rest-main-btn').textContent = 'Start Rest'; updateChronoDisplay(); }
+    function nudgeRest(d) { restRem = Math.max(5, restRem + d); restTotal = Math.max(restTotal, restRem); updateChronoDisplay(); }
+    function startRestTimer() {
+      if (restRun) return;
+      if (restRem <= 0) restRem = restTotal;
+      restRun = true; document.getElementById('rest-main-btn').textContent = 'Pause';
+      restInt = setInterval(() => {
+        restRem--;
+        if (restRem > 0 && restRem <= 3) playTone(520, 0.1);
+        if (restRem <= 0) { clearInterval(restInt); restRun = false; document.getElementById('rest-main-btn').textContent = 'Start Rest'; playTone(980, 0.45); showToast('Rest complete — next set!'); }
+        updateChronoDisplay();
+      }, 1000);
+      updateChronoDisplay();
+    }
+    function toggleRestTimer() {
+      if (restRun) { clearInterval(restInt); restRun = false; document.getElementById('rest-main-btn').textContent = 'Resume'; updateChronoDisplay(); }
+      else startRestTimer();
+    }
+    function resetRestTimer() { setRestPreset(restTotal); }
+
+    // Plank Functions
+    function togglePlankTimer() {
+      if (!state.profile.medicallyCleared) return showToast('Confirm BP medical clearance in Stats/Settings first.', '#FF6B4A');
+      if (plankRun) { clearInterval(plankInt); plankRun = false; document.getElementById('plank-main-btn').textContent = 'Resume'; }
+      else {
+        plankRun = true; plankLast = performance.now(); document.getElementById('plank-main-btn').textContent = 'Pause';
+        plankInt = setInterval(() => { const n = performance.now(); plankMs += n - plankLast; plankLast = n; updateChronoDisplay(); }, 100);
+      }
+      updateChronoDisplay();
+    }
+    function resetPlankTimer() { clearInterval(plankInt); plankRun = false; plankMs = 0; document.getElementById('plank-main-btn').textContent = 'Start'; updateChronoDisplay(); }
+    function savePlankSet() {
+      if (plankMs < 1000) return showToast('Run plank timer first.', '#FF6B4A');
+      clearInterval(plankInt); plankRun = false; document.getElementById('plank-main-btn').textContent = 'Start';
+      const s = plankMs / 1000;
+      const dur = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}.${Math.floor((plankMs % 1000) / 100)}`;
+      state.plankHistory.unshift({ date: TODAY, dur, ms: plankMs });
+      saveState(); renderTimers(); showToast(`Plank saved: ${dur}`);
+    }
+
+    // Cardio Functions
+    function selectCardio(id) {
+      const c = CARDIO_LIST.find(x => x.id === id);
+      if (c.gated && !state.profile.medicallyCleared) return showToast('Incline walk unlocks after BP clearance.', '#FF6B4A');
+      cardioId = id; document.getElementById('cardio-active-label').textContent = c.name; renderTimers();
+    }
+    function toggleCardioTimer() {
+      if (cardioRun) { clearInterval(cardioInt); cardioRun = false; document.getElementById('cardio-main-btn').textContent = 'Resume'; }
+      else { cardioRun = true; document.getElementById('cardio-main-btn').textContent = 'Pause'; cardioInt = setInterval(() => { cardioSec++; updateChronoDisplay(); }, 1000); }
+      updateChronoDisplay();
+    }
+    function resetCardioTimer() { clearInterval(cardioInt); cardioRun = false; cardioSec = 0; document.getElementById('cardio-main-btn').textContent = 'Start'; updateChronoDisplay(); }
+    function saveCardioSession() {
+      if (cardioSec < 5) return showToast('Run cardio timer first.', '#FF6B4A');
+      const c = CARDIO_LIST.find(x => x.id === cardioId);
+      state.cardioHistory.unshift({ date: TODAY, name: c.name, sec: cardioSec });
+      state.activeDays[TODAY] = true;
+      saveState(); resetCardioTimer(); renderHome(); showToast(`Saved ${c.name}!`);
+    }
+
+    function renderTimers() {
+      buildChronoTicks();
+      const pb = state.plankHistory.length ? state.plankHistory.reduce((a, b) => a.ms > b.ms ? a : b).dur : '00:00.0';
+      document.getElementById('plank-pb-pill').textContent = pb;
+      document.getElementById('plank-history-list').innerHTML = state.plankHistory.length
+        ? state.plankHistory.map(p => `<div class="bento-sub px-3 py-2 flex justify-between text-xs"><span style="color:var(--text-secondary);">${p.date}</span><span class="font-extrabold text-[#C792FF] tabular-nums">${p.dur}</span></div>`).join('')
+        : `<p class="text-xs" style="color:var(--text-muted);">No plank sets saved yet.</p>`;
+
+      document.getElementById('cardio-modes-grid').innerHTML = CARDIO_LIST.map(c => {
+        const u = getExUrls(c.ex), act = c.id === cardioId, lock = c.gated && !state.profile.medicallyCleared;
+        const offlineUncached = !navigator.onLine && !gymBlobsCache[`${c.ex}_s`];
+        const imgSrc = offlineUncached ? get3DPosterDataUrl(c.ex, 0.25) : u.s;
+        return `
+          <button onclick="selectCardio('${c.id}')" class="bento-sub overflow-hidden text-left transition ${act ? 'border-[#5B73F8] ring-1 ring-[#5B73F8]' : ''} ${lock ? 'opacity-50' : ''}">
+            <div class="h-20 w-full bg-black relative">
+              <img src="${imgSrc}" onerror="handleGymImgFallback(this,'${c.ex}',0)" class="w-full h-full object-cover" loading="lazy" />
+              <span class="absolute top-1.5 right-1.5 px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-black/75 text-white">${c.tag}</span>
+            </div>
+            <div class="p-2.5"><p class="text-xs font-extrabold">${c.name}</p><p class="text-[10px]" style="color:var(--text-secondary);">${c.dur}</p></div>
+          </button>
+        `;
+      }).join('');
+      setTimerMode(timerMode);
+    }
+
+    // =========================================================================
+    // 9. STATS TAB: CAPSULE BAR CHART, SMOOTH INTERACTIVE SVG ROADMAP, BP & PHOTOS
+    // =========================================================================
+    let selectedBarIdx = 4;
+    function renderCapsuleChart() {
+      const vol = computeWeeklyVolume();
+      document.getElementById('capsule-total-sets').textContent = vol.total;
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      const vals = [15, 14, 16, 6, 18, 15, 4];
+      const max = Math.max(...vals, 1);
+
+      document.getElementById('capsule-bar-chart').innerHTML = days.map((d, i) => {
+        const hPct = Math.max(18, Math.round((vals[i] / max) * 100));
+        const active = i === selectedBarIdx;
+        return `
+          <button onclick="selectedBarIdx=${i}; renderCapsuleChart()" class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full max-w-[26px] rounded-full transition-all duration-300 ${active ? 'bg-[#D2F855] shadow-[0_0_16px_rgba(210,248,85,0.45)]' : 'bg-slate-500/25'}" style="height: ${hPct}%;"></div>
+            <span class="text-[10px] font-bold ${active ? 'text-[#D2F855]' : ''}" style="${active ? '' : 'color:var(--text-muted);'}">${d}</span>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('capsule-tooltip').textContent = `${days[selectedBarIdx]}: ${vals[selectedBarIdx]} target sets`;
+    }
+
+    let roadmapMode = 'weight';
+    let roadmapActiveIdx = 0;
+    let roadmapChartData = null;
+
+    function setRoadmapChartMode(m) {
+      roadmapMode = m;
+      ['weight', 'waist', 'bp'].forEach(k => {
+        const b = document.getElementById('cseg-' + k);
+        if (!b) return;
+        b.style.backgroundColor = k === m ? '#D2F855' : 'transparent';
+        b.style.color = k === m ? '#000000' : 'var(--text-secondary)';
+      });
+      renderRoadmapChart();
+    }
+
+    // Smooth Monotone Cubic Bezier SVG path builder
+    function buildSmoothPath(pts) {
+      if (!pts.length) return '';
+      if (pts.length === 1) return `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p0 = pts[i], p1 = pts[i + 1];
+        const cx = (p0.x + p1.x) / 2;
+        d += ` C ${cx.toFixed(1)} ${p0.y.toFixed(1)}, ${cx.toFixed(1)} ${p1.y.toFixed(1)}, ${p1.x.toFixed(1)} ${p1.y.toFixed(1)}`;
+      }
+      return d;
+    }
+
+    function logRoadmapPoint(e) {
+      e.preventDefault();
+      const wtVal = parseFloat(document.getElementById('rm-log-wt').value);
+      const waistVal = parseFloat(document.getElementById('rm-log-waist').value);
+      if (isNaN(wtVal) && isNaN(waistVal)) return showToast('Enter weight or waist to log.', '#FF6B4A');
+      if (!isNaN(wtVal)) state.profile.currentWeight = wtVal;
+      const last = state.weightHistory[state.weightHistory.length - 1];
+      if (last && last.date === TODAY) {
+        if (!isNaN(wtVal)) last.weight = wtVal;
+        if (!isNaN(waistVal)) last.waist = waistVal;
+      } else {
+        state.weightHistory.push({
+          date: TODAY,
+          weight: !isNaN(wtVal) ? wtVal : state.profile.currentWeight,
+          waist: !isNaN(waistVal) ? waistVal : (last?.waist || 39.5)
+        });
+      }
+      saveState();
+      e.target.reset();
+      renderHome();
+      renderRoadmapChart();
+      showToast('Progress point logged!');
+    }
+
+    function renderRoadmapChart() {
+      const svg = document.getElementById('roadmap-svg');
+      if (!svg) return;
+      const W = 420, H = 210, padL = 36, padR = 14, padT = 16, padB = 26;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const dark = state.theme === 'dark';
+      const gridCol = dark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.08)';
+      const txtCol = dark ? '#94A3B8' : '#64748B';
+
+      let labels, yMin, yMax, yTicks, targetVals, actualVals, unit, colPrimary, colSecondary;
+
+      if (roadmapMode === 'weight') {
+        labels = ['Dec 19', 'Jan 2', 'Jan 16', 'Jan 30', 'Feb 13', 'Feb 27', 'Mar 13', 'Mar 27'];
+        yMin = 90; yMax = 102; yTicks = [90, 93, 96, 99, 102];
+        targetVals = [101.0, 99.7, 98.4, 97.1, 95.8, 94.5, 93.2, 92.0];
+        const hist = state.weightHistory.map(w => w.weight).filter(v => v != null);
+        actualVals = labels.map((_, i) => i < hist.length ? hist[i] : (i === 0 ? 101.0 : null));
+        if (actualVals.filter(v => v !== null).length === 1) actualVals[1] = state.profile.currentWeight;
+        unit = 'kg'; colPrimary = '#D2F855'; colSecondary = '#5B73F8';
+      } else if (roadmapMode === 'waist') {
+        labels = ['Dec 19', 'Jan 2', 'Jan 16', 'Jan 30', 'Feb 13', 'Feb 27', 'Mar 13', 'Mar 27'];
+        yMin = 32; yMax = 44; yTicks = [32, 35, 38, 41, 44];
+        targetVals = [39.5, 38.8, 38.1, 37.4, 36.7, 36.0, 35.3, 34.5];
+        const hist = state.weightHistory.map(w => w.waist).filter(v => v != null);
+        actualVals = labels.map((_, i) => i < hist.length ? hist[i] : null);
+        if (!actualVals[0]) actualVals[0] = 39.5;
+        unit = 'in'; colPrimary = '#C792FF'; colSecondary = '#5B73F8';
+      } else {
+        const bp = [...state.bpHistory].slice(0, 8).reverse();
+        if (bp.length >= 2) {
+          labels = bp.map(b => b.date.slice(5));
+          targetVals = bp.map(b => b.dia);
+          actualVals = bp.map(b => b.sys);
+        } else if (bp.length === 1) {
+          labels = [bp[0].date.slice(5), 'Goal'];
+          targetVals = [bp[0].dia, 80];
+          actualVals = [bp[0].sys, 120];
+        } else {
+          labels = ['Start', 'Goal'];
+          targetVals = [84, 78];
+          actualVals = [132, 120];
+        }
+        yMin = 60; yMax = 180; yTicks = [60, 90, 120, 150, 180];
+        unit = 'mmHg'; colPrimary = '#FF6B4A'; colSecondary = '#5B73F8';
+      }
+
+      const xFor = i => padL + (labels.length > 1 ? (i / (labels.length - 1)) * plotW : plotW / 2);
+      const yFor = v => padT + plotH - ((Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin)) * plotH;
+
+      const tPts = targetVals.map((v, i) => ({ x: xFor(i), y: yFor(v), v, i }));
+      const aPts = actualVals.map((v, i) => v !== null ? ({ x: xFor(i), y: yFor(v), v, i }) : null).filter(Boolean);
+
+      const tPath = buildSmoothPath(tPts);
+      const aPath = buildSmoothPath(aPts);
+      const aArea = aPts.length >= 2
+        ? `${aPath} L ${aPts[aPts.length - 1].x.toFixed(1)} ${(padT + plotH).toFixed(1)} L ${aPts[0].x.toFixed(1)} ${(padT + plotH).toFixed(1)} Z`
+        : '';
+
+      roadmapChartData = { labels, targetVals, actualVals, tPts, aPts, xFor, yFor, unit, colPrimary, colSecondary, padL, padR, padT, plotW, plotH, W };
+      roadmapActiveIdx = Math.min(roadmapActiveIdx, labels.length - 1);
+
+      let html = `
+        <defs>
+          <linearGradient id="rmAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${colPrimary}" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="${colPrimary}" stop-opacity="0.0" />
+          </linearGradient>
+        </defs>
+      `;
+
+      // Horizontal dashed gridlines & Y-axis labels
+      yTicks.forEach(yv => {
+        const y = yFor(yv);
+        html += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${W - padR}" y2="${y.toFixed(1)}" stroke="${gridCol}" stroke-dasharray="3,4" stroke-width="1" />`;
+        html += `<text x="${padL - 7}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" fill="${txtCol}" font-size="9.5" font-weight="700">${yv}</text>`;
+      });
+
+      // X-axis labels
+      labels.forEach((lbl, i) => {
+        const x = xFor(i);
+        html += `<text x="${x.toFixed(1)}" y="${H - 6}" text-anchor="middle" fill="${txtCol}" font-size="9" font-weight="700">${lbl}</text>`;
+      });
+
+      // Smooth Target Curve (dashed)
+      html += `<path d="${tPath}" fill="none" stroke="${colSecondary}" stroke-width="2.2" stroke-dasharray="5,4" stroke-linecap="round" opacity="0.85" />`;
+
+      // Smooth Actual Area Fill & Glowing Curve
+      if (aArea) html += `<path d="${aArea}" fill="url(#rmAreaGrad)" />`;
+      if (aPath) html += `<path d="${aPath}" fill="none" stroke="${colPrimary}" stroke-width="3" stroke-linecap="round" />`;
+
+      // Data Points
+      tPts.forEach(p => {
+        html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.8" fill="${colSecondary}" />`;
+      });
+      aPts.forEach(p => {
+        html += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.2" fill="#0A0A0E" stroke="${colPrimary}" stroke-width="2.2" />`;
+      });
+
+      // Interactive Crosshair & Active Snap Rings
+      html += `<line id="rm-crosshair" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="${colPrimary}" stroke-width="1.4" stroke-dasharray="3,3" opacity="0.7" />`;
+      html += `<circle id="rm-ring-t" cx="0" cy="0" r="5.5" fill="none" stroke="${colSecondary}" stroke-width="2" />`;
+      html += `<circle id="rm-ring-a" cx="0" cy="0" r="7" fill="${colPrimary}" fill-opacity="0.25" stroke="${colPrimary}" stroke-width="2.2" />`;
+
+      svg.innerHTML = html;
+      updateRoadmapCrosshair(roadmapActiveIdx);
+      bindRoadmapScrub();
+    }
+
+    function updateRoadmapCrosshair(idx) {
+      if (!roadmapChartData) return;
+      const { labels, targetVals, actualVals, xFor, yFor, unit } = roadmapChartData;
+      const i = Math.max(0, Math.min(labels.length - 1, idx));
+      roadmapActiveIdx = i;
+      const x = xFor(i), tv = targetVals[i], av = actualVals[i];
+
+      const ch = document.getElementById('rm-crosshair');
+      const rt = document.getElementById('rm-ring-t');
+      const ra = document.getElementById('rm-ring-a');
+      if (ch) { ch.setAttribute('x1', x.toFixed(1)); ch.setAttribute('x2', x.toFixed(1)); }
+      if (rt) { rt.setAttribute('cx', x.toFixed(1)); rt.setAttribute('cy', yFor(tv).toFixed(1)); }
+      if (ra) {
+        if (av !== null) {
+          ra.style.display = 'block';
+          ra.setAttribute('cx', x.toFixed(1)); ra.setAttribute('cy', yFor(av).toFixed(1));
+        } else {
+          ra.style.display = 'none';
+        }
+      }
+
+      document.getElementById('rm-date').textContent = labels[i];
+      if (roadmapMode === 'bp') {
+        document.getElementById('rm-target').textContent = `Dia: ${tv} ${unit}`;
+        document.getElementById('rm-actual').textContent = `Sys: ${av} ${unit}`;
+        const c = classifyBP(av, tv);
+        const dEl = document.getElementById('rm-delta');
+        dEl.textContent = c.label; dEl.style.color = c.color;
+      } else {
+        document.getElementById('rm-target').textContent = `Target: ${tv.toFixed(1)} ${unit}`;
+        document.getElementById('rm-actual').textContent = av !== null ? `Actual: ${av.toFixed(1)} ${unit}` : 'Not logged';
+        const dEl = document.getElementById('rm-delta');
+        if (av !== null) {
+          const diff = +(av - tv).toFixed(1);
+          dEl.textContent = diff <= 0 ? `${diff} ${unit} Ahead` : `+${diff} ${unit}`;
+          dEl.style.color = diff <= 0.3 ? '#34D399' : '#FF6B4A';
+        } else {
+          dEl.textContent = 'Upcoming'; dEl.style.color = '#94A3B8';
+        }
+      }
+    }
+
+    let roadmapScrubBound = false;
+    function bindRoadmapScrub() {
+      if (roadmapScrubBound) return;
+      const svg = document.getElementById('roadmap-svg');
+      if (!svg) return;
+      roadmapScrubBound = true;
+      const handlePointer = e => {
+        if (!roadmapChartData) return;
+        const rect = svg.getBoundingClientRect();
+        const svgX = ((e.clientX - rect.left) / Math.max(1, rect.width)) * roadmapChartData.W;
+        const rel = Math.max(0, Math.min(1, (svgX - roadmapChartData.padL) / Math.max(1, roadmapChartData.plotW)));
+        const idx = Math.round(rel * (roadmapChartData.labels.length - 1));
+        updateRoadmapCrosshair(idx);
+      };
+      svg.addEventListener('pointerdown', handlePointer);
+      svg.addEventListener('pointermove', e => { if (e.buttons > 0 || e.pointerType === 'mouse') handlePointer(e); });
+    }
+
+    function classifyBP(s, d) {
+      if (s >= 180 || d >= 120) return { label: 'CRISIS', color: '#EF4444', crisis: true };
+      if (s >= 140 || d >= 90) return { label: 'Stage 2', color: '#FF6B4A', crisis: false };
+      if (s >= 130 || d >= 80) return { label: 'Stage 1', color: '#F59E0B', crisis: false };
+      if (s >= 120 && d < 80) return { label: 'Elevated', color: '#5B73F8', crisis: false };
+      return { label: 'Normal', color: '#34D399', crisis: false };
+    }
+
+    function logBP(e) {
+      e.preventDefault();
+      const s = parseInt(document.getElementById('bp-sys').value, 10);
+      const d = parseInt(document.getElementById('bp-dia').value, 10);
+      const p = document.getElementById('bp-period').value;
+      state.bpHistory.unshift({ date: TODAY, p, sys: s, dia: d });
+      saveState(); e.target.reset(); renderStats(); renderRoadmapChart();
+      const c = classifyBP(s, d);
+      showToast(`BP Logged: ${s}/${d} (${c.label})`, c.color);
+    }
+
+    function toggleMedicalClearance(v) {
+      state.profile.medicallyCleared = v; saveState(); renderAll();
+      showToast(v ? 'BP Clearance Active — Workouts & Plank Unlocked' : 'BP Clearance Pending', v ? '#34D399' : '#FF6B4A');
+    }
+
+    function renderStats() {
+      document.getElementById('stats-clearance-toggle').checked = state.profile.medicallyCleared;
+      const latest = state.bpHistory[0];
+      document.getElementById('bp-crisis-alert').classList.toggle('hidden', !(latest && classifyBP(latest.sys, latest.dia).crisis));
+      document.getElementById('bp-history-list').innerHTML = state.bpHistory.length
+        ? state.bpHistory.slice(0, 8).map(b => {
+            const c = classifyBP(b.sys, b.dia);
+            return `<div class="bento-sub px-3 py-2 flex items-center justify-between text-xs"><span style="color:var(--text-secondary);">${b.date} • ${b.p}</span><span class="font-extrabold tabular-nums">${b.sys}/${b.dia}</span><span class="text-[10px] font-extrabold" style="color:${c.color};">${c.label}</span></div>`;
+          }).join('')
+        : `<p class="text-xs text-center py-2" style="color:var(--text-muted);">No BP readings logged yet.</p>`;
+    }
+
+    function uploadProgressPhoto(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const angle = document.getElementById('photo-angle').value;
+      const wt = document.getElementById('photo-wt').value || state.profile.currentWeight;
+      const r = new FileReader();
+      r.onload = async () => { await savePhotoDB({ id: 'ph_' + Date.now(), date: TODAY, angle, wt, dataUrl: r.result }); renderPhotoJournal(); showToast('Private photo saved locally!'); };
+      r.readAsDataURL(f);
+    }
+
+    async function renderPhotoJournal() {
+      const list = await getAllPhotosDB();
+      const box = document.getElementById('photo-compare-box');
+      if (list.length >= 2) {
+        box.classList.remove('hidden');
+        document.getElementById('cmp-img-left').src = list[0].dataUrl;
+        document.getElementById('cmp-img-right').src = list[list.length - 1].dataUrl;
+        document.getElementById('cmp-left-lbl').textContent = `${list[0].date} (${list[0].wt}kg)`;
+        document.getElementById('cmp-right-lbl').textContent = `${list[list.length - 1].date} (${list[list.length - 1].wt}kg)`;
+      } else box.classList.add('hidden');
+
+      document.getElementById('photo-grid').innerHTML = list.length
+        ? [...list].reverse().map(p => `
+            <div class="relative rounded-xl overflow-hidden border" style="border-color:var(--border-hairline);">
+              <img src="${p.dataUrl}" class="w-full h-24 object-cover" />
+              <button onclick="deletePhotoDB('${p.id}')" class="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/75 text-white text-[10px]">✕</button>
+              <div class="p-1 text-[9px] font-bold text-center">${p.angle} • ${p.wt}kg</div>
+            </div>
+          `).join('')
+        : `<p class="col-span-3 text-xs text-center py-2" style="color:var(--text-muted);">Add Front, Side & Back photos every 4 weeks.</p>`;
+    }
+
+    // =========================================================================
+    // 10. SETTINGS SHEET, OFFLINE VAULT & PWA WEB APP EXPORTERS
+    // =========================================================================
+    function updateOfflineVaultUI() {
+      const online = navigator.onLine;
+      const pill = document.getElementById('vault-net-pill');
+      const meta = document.getElementById('vault-cached-meta');
+      if (pill) {
+        pill.textContent = online ? '● Online' : '● Offline Ready';
+        pill.style.color = online ? '#34D399' : '#F59E0B';
+      }
+      if (meta) {
+        meta.textContent = `${Object.keys(gymBlobsCache).length} / 44 cached • 22/22 3D Clips built-in`;
+      }
+      updateDynamicIsland();
+    }
+
+    async function syncAllGymPhotosOffline() {
+      if (!navigator.onLine) return showToast('Connect online once to cache all 44 gym photos.', '#FF6B4A');
+      const btn = document.getElementById('vault-sync-btn');
+      const wrap = document.getElementById('vault-prog-wrap');
+      const bar = document.getElementById('vault-prog-bar');
+      const pct = document.getElementById('vault-prog-pct');
+      wrap.classList.remove('hidden');
+      btn.disabled = true; btn.textContent = '⏳ Syncing...';
+
+      const keys = Object.keys(EXERCISES);
+      let done = 0, total = keys.length * 2;
+      for (const k of keys) {
+        const u = getExUrls(k);
+        for (const [suf, primary, fb] of [['s', u.s, u.sFb], ['e', u.e, u.eFb]]) {
+          try {
+            let r = await fetch(primary);
+            if (!r.ok) r = await fetch(fb);
+            if (r.ok) await saveGymBlobDB(`${k}_${suf}`, await r.blob());
+          } catch {}
+          done++;
+          const p = Math.round((done / total) * 100);
+          bar.style.width = `${p}%`; pct.textContent = `${p}%`;
+        }
+      }
+      btn.disabled = false; btn.textContent = '✓ Synced Offline';
+      updateOfflineVaultUI();
+      renderHome(); renderTrain(); renderTimers();
+      showToast('All 44 Real Gym photos cached offline!');
+    }
+
+    function initInlinePWAManifest() {
+      try {
+        const manifest = {
+          name: 'AK Fit — Project 92',
+          short_name: 'AK Fit 92',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#0A0A0E',
+          theme_color: '#0A0A0E'
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        const link = document.getElementById('pwa-manifest-link');
+        if (link) link.href = URL.createObjectURL(blob);
+      } catch {}
+    }
+
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstallPrompt = e; });
+
+    async function triggerPWAInstall() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+      } else {
+        showToast('Chrome: Menu → Add to Home screen • Safari: Share → Add to Home Screen', '#5B73F8');
+      }
+    }
+
+    function downloadTextFile(name, content, type = 'text/plain') {
+      const b = new Blob([content], { type }), u = URL.createObjectURL(b), a = document.createElement('a');
+      a.href = u; a.download = name; a.click(); URL.revokeObjectURL(u);
+      showToast(`Downloaded ${name}`);
+    }
+
+    function downloadPWAManifest() {
+      const m = {
+        name: 'AK Fit — Project 92',
+        short_name: 'AK Fit 92',
+        start_url: './index.html',
+        display: 'standalone',
+        background_color: '#0A0A0E',
+        theme_color: '#0A0A0E',
+        icons: [{ src: './icon.svg', sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
+      };
+      downloadTextFile('manifest.json', JSON.stringify(m, null, 2), 'application/json');
+    }
+
+    function downloadPWAServiceWorker() {
+      const sw = `const CACHE = 'ak-fit-92-v1';
+const SHELL = ['./', './index.html', './manifest.json', './icon.svg'];
+self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL))));
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch', e => {
+  e.respondWith(
+    caches.match(e.request).then(cached => {
+      if (cached) return cached;
+      return fetch(e.request).then(res => {
+        if (res && res.status === 200) caches.open(CACHE).then(c => c.put(e.request, res.clone()));
+        return res;
+      }).catch(() => cached);
+    })
+  );
+});`;
+      downloadTextFile('sw.js', sw, 'application/javascript');
+    }
+
+    function downloadPWAIcon() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0A0A0E"/><circle cx="256" cy="256" r="180" fill="none" stroke="#D2F855" stroke-width="28"/><text x="256" y="295" text-anchor="middle" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="148" font-weight="900">92</text></svg>`;
+      downloadTextFile('icon.svg', svg, 'image/svg+xml');
+    }
+
+    function openSettingsSheet() {
+      document.getElementById('set-autorest').checked = state.settings.autoRest;
+      document.getElementById('set-chimes').checked = state.settings.audioChimes;
+      document.getElementById('set-clearance').checked = state.profile.medicallyCleared;
+      updateOfflineVaultUI();
+      document.getElementById('settings-sheet').classList.remove('hidden');
+    }
+    function closeSettingsSheet() { document.getElementById('settings-sheet').classList.add('hidden'); }
+    function toggleSetting(k, v) { state.settings[k] = v; saveState(); }
+    function exportBackupJSON() {
+      const b = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const u = URL.createObjectURL(b), a = document.createElement('a');
+      a.href = u; a.download = `AK_Fit_iOS18_Backup_${TODAY}.json`; a.click(); URL.revokeObjectURL(u);
+      showToast('Backup exported!');
+    }
+    function importBackupJSON(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try { state = { ...structuredClone(DEFAULT_STATE), ...JSON.parse(r.result) }; saveState(); renderAll(); closeSettingsSheet(); showToast('Backup restored!'); }
+        catch { showToast('Invalid JSON file.', '#FF6B4A'); }
+      };
+      r.readAsText(f);
+    }
+    function resetAllLocalData() {
+      localStorage.removeItem(STORE_KEY); state = structuredClone(DEFAULT_STATE);
+      closeSettingsSheet(); renderAll(); showToast('Local data reset.', '#FF6B4A');
+    }
+
+    // =========================================================================
+    // 11. INIT
+    // =========================================================================
+    function renderAll() {
+      applyTheme();
+      renderHome();
+      renderTrain();
+      renderDiet();
+      renderTimers();
+      renderStats();
+      updateOfflineVaultUI();
+      safeCreateIcons();
+    }
+
+    window.addEventListener('online', updateOfflineVaultUI);
+    window.addEventListener('offline', updateOfflineVaultUI);
+
+    window.onload = async function () {
+      initInlinePWAManifest();
+      await loadAllMediaDB();
+      setRoadmapChartMode('weight');
+      switchTab('home');
+      renderAll();
+      if (navigator.onLine) syncExerciseCatalog();
+    };
+  </script>
+</body>
+</html>
